@@ -38,6 +38,26 @@ Before major implementation, check requirements and research relevant competitor
 
 Present a plan and wait for approval. Implement one approved feature at a time. Explain important code, engineering concepts and trade-offs. Verify success, failure and relevant security boundaries before claiming completion. Update affected documentation and report remaining limits. Obtain separate approval before committing and before pushing.
 
+### Personalization review
+
+**Permanent convention · [owner approval](docs/PROGRESS.md#2026-12-30--personalization-and-real-world-task-intelligence-approval).** Apply these questions before planning a feature and again before implementing it, alongside [reference-driven development](#reference-driven-development). Keep the review proportional to the work. For a small engineering prerequisite, briefly explain which outcome it enables and which questions do not apply.
+
+1. What genuine user problem does this feature solve?
+2. Which repetitive tasks and manual decisions can it eliminate?
+3. Which individual preferences apply, and which are inferred or temporary?
+4. What context is necessary for this person, occasion and workspace?
+5. Which mandatory conditions must every option satisfy?
+6. Which authorized applications and integrations can contribute?
+7. How can the user reach the outcome with less effort?
+8. How can the experience be more accessible?
+9. How does the approach compare with relevant competitor capabilities?
+10. How can the user correct, interrupt or override the agent?
+11. How will permissions and privacy be preserved, including after revocation?
+12. What evidence will verify the actual outcome and reveal failures?
+13. How can we measure time saved and value to the user against an equivalent workflow?
+
+Follow the [engineering convention](docs/BEST_PRACTICES.md#designing-for-personalization). The [illustrative journeys](docs/REQUIREMENTS.md#personalization-scenarios) and [evaluation guidance](docs/BEST_PRACTICES.md#measuring-user-effort) grant no authority to implement, run experiments, import components or activate integrations.
+
 ## Technology and dependency changes
 
 Use existing infrastructure first. Apply [mandatory screening](docs/TECH_STACK.md#mandatory-screening). Distinguish selections, candidates, proposals, deferred tools and unverified compatibility. Matrix ratings remain provisional.
@@ -115,7 +135,11 @@ State the goal, project path, authoritative files and relevant requirement IDs. 
 
 ## Current handoff
 
-The [strategy and permanent conventions](docs/PROGRESS.md#2026-12-30--reference-driven-development-strategy-approval) are approved. Follow the [current assignment](AI_CONTEXT.md#current-task-and-authorization). Await owner instructions for the narrowly scoped backend milestone plan. No implementation is authorized.
+The owner approved [reference-driven development](docs/PROGRESS.md#2026-12-30--reference-driven-development-strategy-approval) and the [personalization convention](#personalization-review). Follow the [current assignment](AI_CONTEXT.md#current-task-and-authorization). Wait for separate instructions before planning the first backend milestone. No implementation is authorized.
+
+### Proposed personalization review
+
+**Historical reference.** The [original proposal](docs/PROGRESS.md#2026-12-30--document-personalization-and-real-world-tasks) became the [permanent review](#personalization-review) on 30 December 2026.
 
 ### Historical Stage D handoff
 

@@ -6,6 +6,16 @@ Build one personal agent for anyone losing time switching apps and repeating wor
 
 Students could plan study sessions from email and calendars. Developers could connect bug reports to project files. Core capabilities include cross-device continuity, interruptible real-time voice, parallel execution, scheduling, authorized memory and contextual suggestions.
 
+### Personalization and everyday outcomes
+
+The owner wants people to specify an outcome without having to name every app or repeat relevant context. Use only authorized tasks, connected data, prior interactions and feedback. Keep a confirmed preference distinct from an inferred habit, a temporary request and a mandatory constraint. A current, explicit instruction takes priority over an older preference within policy. Check who the task is for, the workspace and the occasion. Ask only about material ambiguity. Never save a one-off choice by default.
+
+For chicken biryani above 4.5 within ₹250, first exclude a 4.5 rating and a ₹265 total. A 4.6 option at ₹240 could qualify after checking portion, address, diet, availability, fees and immediate discounts. Compare only permitted equivalents. Explain source gaps, rank by the person’s priorities, reprice changes, obtain fresh approval and verify placement separately from payment or delivery. These are synthetic figures.
+
+Suggestions about a deadline, unanswered message, repeated workflow or household repair should be relevant, configurable and dismissible. Respect quiet settings and stop stale or repeated prompts. A pattern never authorizes a send or purchase. Honor memory inspection, correction, deletion, disablement and local-only choices. Do not monitor unrelated activity.
+
+Use the [scenario boundaries](docs/REQUIREMENTS.md#personalization-scenarios), [existing design](docs/ARCHITECTURE.md#personalized-task-execution), [provider evidence](docs/TECH_STACK.md#personalization-feasibility), [decision interpretation](docs/DECISIONS.md#personalization-and-existing-decisions) and [permanent engineering convention](docs/BEST_PRACTICES.md#designing-for-personalization).
+
 ### Background and evidence
 
 Demand, time savings and willingness to pay remain unmeasured.
@@ -50,11 +60,15 @@ Eligible cloud work can continue while a Mac sleeps. Queue steps requiring unava
 
 ## Current task and authorization
 
+**Personalization and real-world task intelligence - Documentation and permanent development conventions approved by project owner. The approved technology stack, architecture, requirements and development priorities remain unchanged. Domain-specific enhancements, external integration adoption, application implementation and verification experiments remain pending.**
+
+The [30 December 2026 approval](docs/PROGRESS.md#2026-12-30--personalization-and-real-world-task-intelligence-approval) makes the [personalization review](AGENTS.md#personalization-review) permanent alongside reference-driven development. The 18 journeys are design illustrations. The [evaluation methodology](docs/BEST_PRACTICES.md#measuring-user-effort) guides future validation and adds no experiment or target.
+
 **Competitive analysis — Documentation approved by project owner. Application implementation and competitive validation remain pending.**
 
 **Reference-driven development strategy — Documentation and permanent development conventions approved by project owner. The approved technology stack and architecture remain unchanged. External-component adoption, application implementation and verification experiments remain pending.**
 
-Wait for the owner’s next instructions. The next assignment is a narrowly scoped implementation plan for the first coding milestone. No implementation, installation, external adoption, trials, staging, commits or publication are authorized.
+Wait for a separate owner assignment before preparing the focused implementation plan for the [first coding milestone](#handover). Do not start planning or coding now. Installation, external adoption, trials, staging, commits and publication remain unauthorized.
 
 ### Earlier Stage D authorization
 

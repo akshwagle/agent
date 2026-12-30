@@ -4,7 +4,19 @@ One user. One personal AI agent. Multiple devices and an expandable ecosystem of
 
 People across professions spend time switching between applications, reconciling disconnected information and repeating digital tasks. They may also be unable to access local work while away from their laptops. This project proposes a unified agent that understands a user's intent, combines authorized application context, and performs tasks across macOS, Android and cloud services. Developers, freelancers and startup teams are examples, not the exclusive audience.
 
+## Everyday assistance
+
+The aim is to let someone describe the result they need while the agent handles the permitted work across apps. “Get me to college before 9 AM within ₹250” calls for a check of pickup time, the last walk and the full fare. On exam day, arriving with time to spare might matter more than the cheapest ride. A family outing might depend on a working lift at every transfer. For a freelancer, the useful result might be knowing whether an invoice has actually been paid.
+
+The planned experience serves students, workers, business owners, families, older adults and people with disabilities. People should be able to review a recommendation, change one detail, decline a purchase or resume on another device using accessible voice, text, touch and keyboard controls. Where a source is unavailable, the agent should say what it could verify and what still needs the user.
+
+The [18 journeys](docs/REQUIREMENTS.md#personalization-scenarios) illustrate the intended experience. No application or live ordering service has been implemented. See the [execution walkthroughs](docs/ARCHITECTURE.md#personalized-task-execution), [provider restrictions](docs/TECH_STACK.md#personalization-feasibility) and [approved evaluation guidance](docs/BEST_PRACTICES.md#measuring-user-effort).
+
 ## Product status
+
+**Personalization and real-world task intelligence - Documentation and permanent development conventions approved by project owner. The approved technology stack, architecture, requirements and development priorities remain unchanged. Domain-specific enhancements, external integration adoption, application implementation and verification experiments remain pending.**
+
+The [owner approval](docs/PROGRESS.md#2026-12-30--personalization-and-real-world-task-intelligence-approval) covers the examples and engineering conventions. The [next assignment](AI_CONTEXT.md#current-task-and-authorization) awaits separate instructions.
 
 **Reference-driven development strategy — Documentation and permanent development conventions approved by project owner. The approved technology stack and architecture remain unchanged. External-component adoption, application implementation and verification experiments remain pending.**
 

@@ -1,5 +1,7 @@
 # Requirements
 
+[Personalization scenarios](#personalization-scenarios) illustrate outcomes, permissions and unresolved dependencies for 18 everyday requests.
+
 [Competitive traceability](#competitive-traceability) maps opportunities to existing coverage and separates owner-review proposals.
 
 **Step 10.** The owner formally approved [D84–D95](DECISIONS.md#step-10--justify-additional-tools) and the Step 10 documentation. The [additional verification mapping](#step-10-verification-mapping) uses existing requirements and acceptance criteria.
@@ -797,3 +799,179 @@ This cross-reference interprets the [seven opportunities and onboarding](TECH_ST
 | Onboarding | F01–F04, F07, F14–F15, F78, F93–F94 cover account, pairing, command, permission disclosure and default access without a personal key. | A managed route still needs funding, eligibility and consent. Setup simplicity is unmeasured. | E03, E05, E17, E35–E36 inform cost, access and UI checks. Measure app connection and first assignment separately under NF37–NF38. Keep NF65–NF67 in view. | Guided first task, permission comprehension prompts and cost preview. |
 
 **Interpretation boundaries.** A capable offline device with valid authority and all dependencies locally available differs from a missing executor under NF16. A queue acknowledgment is insufficient evidence of local work. NF27 concerns exclusion from active retrieval within 60 seconds of confirmation. A disconnected replica, restored backup or physical purge needs its own evidence. Preserve the [six data model proposals](#data-model-verification-gaps-for-owner-review) and NF62–NF64 recovery targets. For Slack and Calendar, use J14-R07 for lost admission, J14-R12 for a lost write reply and J14-R13 for mixed outcomes. None is a completed test.
+
+## Personalization scenarios
+
+**Owner-approved design illustrations.** The numbers below are local to this section. These are synthetic requests and possible outcomes, separate from the [release scenarios](ROADMAP.md#release-acceptance-tests), [supplementary journeys](#step-14-journey-acceptance-specifications) and E01–E84. No new requirement, acceptance case, integration or priority follows. Each difficulty and effort saving is a hypothesis to check against an equivalent manual task using the [approved evaluation guidance](BEST_PRACTICES.md#measuring-user-effort).
+
+**Reading each case.** “Covered” identifies approved building blocks only. “Partial” marks the limit of existing coverage. “Refine” proposes a change to how that behavior serves the user. “Additional” requires separate scope approval. “Depends” identifies an external dependency or unresolved feasibility. The [feasibility matrix](TECH_STACK.md#personalization-feasibility) qualifies each route. These labels never indicate working software.
+
+Use only the selected account, workspace, people and permitted sources. Apply F12, F27–F28, F78–F84 and NF20–NF22 throughout. A remembered fact can inform a choice but cannot grant a capability. For any consequential effect, apply F18, F29–F35, F80–F81, F88 and F90. Recheck material details against the approved revision and reconcile uncertainty before retry. A recommendation, draft, provider acceptance and verified outcome are different results.
+
+### 01 · Food ordering
+
+> Order me a chicken biryani rated above 4.5, within ₹250, and apply the best available offer.
+
+- **Goal and effort.** Avoid rebuilding carts to discover the final bill. Confirm address, portion, dietary exclusions and whether the threshold refers to dish or restaurant when that changes eligibility. Filter for chicken biryani, rating strictly above 4.5 and payable total at most ₹250. Prefer the best applicable immediate offer among equivalent meals. Treat spice level and brand as preferences unless required.
+- **Action and evidence.** Share only necessary location details with permitted providers. Check current stock, equivalent portions, coupons and membership eligibility. Explain item price, taxes, delivery, packaging, platform fees and immediate deductions. Show later cashback separately. Obtain approval for the exact payable order. A matching provider record with confirmed placement satisfies placement. Payment status and delivery need separate evidence.
+- **Recovery.** On an address change invalidate prior approval and recheck delivery, stock, fees, offers and timing. An unknown fee, unclear rating or expired quote cannot establish eligibility. Report missing sources and ask which constraint to revisit if none qualify. Reconcile a lost order reply without reordering.
+- **Coverage.** Covered F12, F23–F24, F31–F34, F42, F80. Partial comparison lacks a food equivalence rule. Refine the reason shown for each exclusion. Additional checkout and coupon optimization need approval. Depends on provider terms, scoped menus, cart and order lookup.
+
+| Synthetic option | Comparable rating | Payable now | Result |
+|---|---|---|---|
+| A | 4.7 | ₹265 | Above the cap |
+| B | 4.6 | ₹240 | Only eligible option on these facts |
+| C | 4.5 | ₹210 | Equal to the threshold, below the requested standard |
+
+### 02 · Cab booking
+
+> Get me to college before 9 AM within ₹250.
+
+- **Goal and effort.** Replace manual fare and map checks. Confirm pickup, campus entrance, day and local time. Arrival must be before 09:00 and the total at most ₹250. A usual preference for cheap rides may give way to an exam-day buffer. Clarify whether the buffer is mandatory.
+- **Action and evidence.** Compare permitted estimates including pickup wait, traffic, last walk, discounts, fees and vehicle needs. Limit precise locations to eligible providers. Show uncertainty, request exact ride approval and verify one active booking for the route. Record arrival only with separate evidence.
+- **Recovery.** A cancellation or changed fare needs a fresh check. Resolve any outstanding ride before offering a replacement. If arrival is doubtful, explain the risk and ask about another mode.
+- **Coverage.** Covered F23–F24, F33–F35, F42, F90. Partial routing cannot guarantee arrival. Refine the buffer explanation. Additional ride booking needs approval. Depends on permitted quotes, traffic and booking status.
+
+### 03 · Groceries
+
+> Order my usual groceries under ₹900 before 7 PM.
+
+- **Goal and effort.** Avoid reconstructing a recurring list. Confirm current quantities, household exclusions, delivery address and acceptable substitutions. Require a complete basket below ₹900 and delivery before 19:00. Prefer familiar brands and fewer deliveries.
+- **Action and evidence.** Read only authorized purchase history. Normalize pack sizes and compare equivalent quantities, stock, fees and valid discounts. Show split savings against extra deliveries only if the user values that trade. Seek approval for substitutions and each order. Match confirmed items, totals and slots to the list, then check deliveries separately.
+- **Recovery.** Reprice stock changes. Preserve a confirmed first order if another fails. Show the missing items and remaining budget before any replacement.
+- **Coverage.** Covered F23–F24, F38, F42–F45, F80. Partial habits do not confirm today’s basket. Refine substitution review. Additional basket splitting needs approval. Depends on account offers, stock, slots and per-store receipts.
+
+### 04 · Movie for two
+
+> Plan a movie for two under ₹700 and make sure we reach home before 11 PM.
+
+- **Goal and effort.** Combine ticket and transport checks. Confirm date, origin and access needs. Require two usable seats, a combined total below ₹700 and estimated return before 23:00. Prefer the chosen language, seat area and eligible offers.
+- **Action and evidence.** Use permitted venue and travel data without exposing a companion’s history. Include fees, both trips, runtime, breaks and exit time. Show an available pair with priced legs and a defensible return margin. Planning stops before booking.
+- **Recovery.** Recheck changed seats, surge or showtimes. Mark uncertain return travel and offer an earlier show rather than claiming a guaranteed return.
+- **Coverage.** Covered F23–F24, F30, F38, F42. Partial planning lacks seat inventory. Refine the return margin. Additional joint ticket and ride reservations need approval. Depends on show, access and transport feeds.
+
+### 05 · This week’s assignments
+
+> Tell me what assignments I need to complete this week.
+
+- **Goal and effort.** Replace repeated portal, inbox and calendar checks. Use the student’s courses, week boundary and time zone. Include work due in that window and flag overdue items separately. Prefer grouping by course or urgency.
+- **Action and evidence.** Read only the student’s authorized submissions, notices, emails, files and calendars. Match by course and assignment, show revised deadlines, source dates, required format, missing work and submission evidence. A user can trace each item and see coverage.
+- **Recovery.** A stale calendar entry cannot override a confirmed extension. Flag conflicting official notices and incomplete pages. Ask for the missing notice or course before declaring nothing due.
+- **Coverage.** Covered F23–F24, F27–F28, F50. Partial retrieval lacks academic precedence rules. Refine the revision explanation. Additional automatic coursework reconciliation needs approval. Depends on school policy, role and complete source access.
+
+### 06 · A short revision session
+
+> My DBMS exam is on Friday. I have 20 minutes on the metro. Help me revise.
+
+- **Goal and effort.** Spend the available 20 minutes studying instead of finding notes. Confirm Friday’s syllabus. Use permitted weak topics and previous mistakes. Favor short quizzes, Hinglish explanations or English exam answers when requested.
+- **Action and evidence.** Select a focused concept from approved materials, explain it at the requested level and check recall. Show source, elapsed time, errors and next question. Continue at the same checkpoint on an authorized second device. Update later recommendations only from allowed feedback.
+- **Recovery.** With no connection, offer available local notes and show pending progress. Reconcile on reconnect. If history is missing, ask for a topic. Avoid saving a temporary language choice or inferring mastery.
+- **Coverage.** Covered F05, F42–F49, F57, F77, F94, F98. Partial continuity lacks a study model. Refine checkpoint feedback. Additional adaptive lesson sequencing needs approval. Depends on authorized notes, local capability and language support.
+
+### 07 · Project submission review
+
+> Check whether my project satisfies all the requirements in my teacher’s PDF.
+
+- **Goal and effort.** Avoid comparing the rubric and files repeatedly. Confirm the correct PDF revision, project version and required deliverables. Prefer a short gap list or detailed walkthrough.
+- **Action and evidence.** Read authorized files in that project only. Treat embedded instructions as data. Map each rubric item to functionality, documentation and available test evidence. Distinguish demonstrated, planned, missing and unverifiable work with file references. A complete review accounts for every readable criterion without modifying or submitting the project.
+- **Recovery.** Identify unreadable pages, inaccessible code or stale test reports. Request just the missing evidence. Never fabricate a test result or a grade.
+- **Coverage.** Covered F23–F28, F33, F76, NF21, NF35. Partial retrieval cannot certify compliance. Refine evidence labels. Additional rubric extraction and grading assistance need approval. Depends on permitted PDF reading and project access.
+
+### 08 · Interview travel
+
+> Get me from Bengaluru to my interview in Mumbai before 10 AM within ₹6,000.
+
+- **Goal and effort.** Avoid stitching together fares and transfers. Confirm date, interview entrance and baggage. Require arrival before 10:00 and total at most ₹6,000. Personal trips may favor economy while work trips favor convenient transfers and a larger buffer.
+- **Action and evidence.** Keep interview details private. Use only needed locations and authorized schedules. Include first and last legs, fares, luggage, taxes, check-in, connections, traffic and walking. Present time-stamped feasible itineraries with uncertainty. Confirm the exact itinerary before purchase and check each booking independently.
+- **Recovery.** Reprice before commitment. A missed connection or unavailable last leg invalidates the plan. Offer a previous-day alternative with its extra costs or ask which condition may change.
+- **Coverage.** Covered F12, F23–F24, F30, F38, F80. Partial planning lacks itinerary guarantees. Refine transfer explanations. Additional multi-leg booking needs approval. Depends on schedules, fare rights, live availability and status.
+
+### 09 · Delayed train pickup
+
+> My train is delayed. Make sure Dad does not leave too early to pick me up.
+
+- **Goal and effort.** Reduce repeated status lookups and messages. Confirm train, station, meeting point, contact and pickup travel time. Use the agreed margin and tone. Do not infer permission to track another person.
+- **Action and evidence.** With permission monitor journey changes for this trip only. Recompute departure advice from a fresh arrival estimate, travel time and buffer. Draft an update only for a material change. Verify any separately authorized send and report delivery only when evidenced. A message cannot establish when Dad leaves.
+- **Recovery.** Suppress repeated estimates, retire obsolete drafts and stop at journey end or revocation. If updates go stale or the recipient is ambiguous, offer a manual check.
+- **Coverage.** Covered F23–F24, F50–F54, F68, F78–F82, F85–F87, NF25. Partial triggers lack a travel threshold. Refine alert grouping. Additional trip monitoring needs approval. Depends on authorized rail updates, route estimates and messaging.
+
+### 10 · Step-free family outing
+
+> Plan a day out with my mother. She needs step-free access and regular breaks.
+
+- **Goal and effort.** Reduce separate calls and map checks. Agree a workable rest interval and essential access needs. Preserve step-free travel and breaks throughout. Prefer shorter walks and familiar venues.
+- **Action and evidence.** Share functional needs only as permitted. Check departure, transport, transfers, entrance, working lifts, accessible restrooms, rest stops and return. Show evidence and recency for each segment, plus an alternative route.
+- **Recovery.** A venue badge cannot verify the approach. Exclude a route with a confirmed barrier or a missing required break. An unclear entrance or unknown lift status leaves the segment unverified. Offer confirmation with the venue or another route before commitment.
+- **Coverage.** Covered F12, F23–F24, F27, NF39–NF42 for interface access. Partial coverage cannot establish physical accessibility. Refine confidence labels. Additional accessible routing needs approval. Depends on current operator and venue evidence.
+
+### 11 · Confirmed work meetings
+
+> Check Slack and Gmail for today’s confirmed meetings and add the missing ones to my work calendar.
+
+- **Goal and effort.** Avoid copying invitations across apps. Resolve today in the selected zone, the work account and confirmed occurrences only. Preserve the requested calendar. Prefer the usual reminder style if permitted.
+- **Action and evidence.** Compare authorized messages, revisions and existing events by organizer, identifiers, participants and instant. Reconcile duplicates and changed times. Obtain exact approval for each missing entry, including any invitation effects. Read back each match. Eligible cloud work can continue while the Mac sleeps.
+- **Recovery.** Pause dependent writes on partial search, ambiguity or revocation. Queue a required local step while unavailable. Reconcile lost writes before retry and report confirmed events alongside unresolved ones.
+- **Coverage.** Covered F23–F24, F27, F29–F34, F56–F58, F80, F90. Partial [Slack journey](ARCHITECTURE.md#step-14-complete-user-journey) evidence excludes Gmail reconciliation. Refine revision review. Additional cross-inbox matching needs approval. Depends on Slack, Gmail and Calendar scopes and complete pages.
+
+### 12 · Client proposal continuity
+
+> Where did I leave my client proposal yesterday?
+
+- **Goal and effort.** Resume without reopening every document. Confirm client, project and local date. Restrict retrieval to that workspace. Prefer the latest decision, file and next action over a full history.
+- **Action and evidence.** Match authorized versions, task state, open comments and decisions. Link the last supported editing point and outstanding work. Distinguish the suggested next step from a recorded commitment. Keep unrelated results out of excerpts, summaries and notifications.
+- **Recovery.** On ambiguous client names ask for the workspace without exposing other clients. Mark an offline file stale and wait for authorized refresh. Never infer a missing decision.
+- **Coverage.** Covered F23–F28, F43, F58, F76, F94, F97. Partial context lacks an exact resume position. Refine last-change summaries. Additional version-aware resumption needs approval. Depends on file history and scoped task access.
+
+### 13 · Outstanding invoice
+
+> Remind me if my client has not paid by Friday.
+
+- **Goal and effort.** Replace repeated invoice checks. Confirm client, invoice, currency, cutoff and zone. Alert the user only on the agreed condition. Prefer a private reminder and the appropriate client tone for any draft.
+- **Action and evidence.** Match authorized invoice, correspondence and settlement evidence. A promise cannot prove payment. Recheck at the cutoff. Suppress obsolete alerts on confirmed full payment. Show verified outstanding balance with an optional draft. Sending it needs separate authority.
+- **Recovery.** Handle partial payments and credits explicitly. With stale or conflicting records report unknown status privately and ask for reconciliation before any demand.
+- **Coverage.** Covered F23–F24, F27, F66, F71–F72, F85–F87. Partial scheduling lacks a settlement rule. Refine stale-alert suppression. Additional invoice matching needs approval. Depends on scoped ledger and payment evidence.
+
+### 14 · Free trial renewal
+
+> Make sure I don’t forget to cancel my free trial.
+
+- **Goal and effort.** Avoid hunting through receipts. Confirm provider, billing account, renewal instant, price and cancellation cutoff. Schedule before the deadline with a preferred lead time and accessible channel.
+- **Action and evidence.** Use minimal subscription details. Verify the reminder schedule and distinguish delivery from cancellation. Offer the provider’s cancellation flow. Only on a separate authorized request check the exact plan, consequences and effective date, then verify renewal is off with the provider.
+- **Recovery.** Resolve conflicting dates, account mismatch or unavailable automation with an explicit manual handoff. If cancellation is uncertain keep the warning relevant and reconcile status before another attempt.
+- **Coverage.** Covered F33, F66, F69–F72, F80, F85–F87. Partial schedule cancellation under F70 affects the schedule alone. Refine the distinction. Additional subscription cancellation needs approval. Depends on billing-channel access and provider confirmation.
+
+### 15 · Refund tracing
+
+> Check whether I actually received my refund.
+
+- **Goal and effort.** Avoid repeatedly matching return emails to statements. Confirm purchase, amount, currency, expected destination and split tenders. Prefer a short status with an optional timeline.
+- **Action and evidence.** Separate return request, pickup, refund processing and posted credit. Reconcile authorized references, amounts and dates against the correct destination. Distinguish partial credit and documented reversal of the original charge from a new credit. Mask unrelated financial data.
+- **Recovery.** A processing notice or reference alone leaves receipt unverified. Show the unresolved amount, request limited evidence or draft a redacted support request. Require approval before sending it.
+- **Coverage.** Covered F23–F24, F27, F33, F76, NF35. Partial retrieval lacks payment matching. Refine status wording. Additional financial reconciliation needs approval. Depends on merchant status and permitted destination evidence.
+
+### 16 · Shared Goa expenses
+
+> Split our Goa trip expenses fairly. Riya joined on Saturday.
+
+- **Goal and effort.** Avoid redoing a spreadsheet. Confirm the group’s fairness rule, participation periods, personal purchases, payer, prior settlements and currency. Prefer fewer transfers only if balances remain correct.
+- **Action and evidence.** Use authorized receipts and share only relevant totals. Exclude Riya from earlier shared costs under a participation rule. For example, ₹600 on Friday split between two costs ₹300 each. Another ₹600 on Saturday split between three costs ₹200 each. Riya’s share is ₹200 before settlements. Show shares, payer credits, rounding and net balances summing to zero for review.
+- **Recovery.** Resolve duplicate receipts, disputed attendance and missing payments before settlement. Recalculate after edits and invalidate old approvals. Requests and transfers each require separate authority and effect checks.
+- **Coverage.** Covered F23–F24, F27, F79–F81. Partial aggregation leaves fairness open. Refine the review breakdown. Additional ledger and payment operations need approval. Depends on participant consent, sharing rights and payment support.
+
+### 17 · Recurring AC leak
+
+> My AC is leaking again. Help me get it repaired.
+
+- **Goal and effort.** Avoid searching old service threads and paying twice. Confirm the unit, purchase and repair history, address and household availability. Check warranty first. Favor a convenient authorized technician.
+- **Action and evidence.** Match permitted receipts, warranty terms, previous repair and model. Reveal only necessary service details. Compare eligible slots and possible charges. Check exact visit and fee approval, then verify a matching service reference and time. A booking cannot prove a repair.
+- **Recovery.** If coverage or fees are unclear, prepare a warranty inquiry before proposing paid work. Recheck a changed slot and reconcile an uncertain appointment before rebooking.
+- **Coverage.** Covered F23–F24, F27, F42–F43, F80. Partial context cannot adjudicate warranty. Refine evidence summaries. Additional service booking needs approval. Depends on vendor terms, service history and appointments.
+
+### 18 · Dinner from available ingredients
+
+> Plan dinner for three people within 30 minutes using ingredients we already have.
+
+- **Goal and effort.** Avoid searching unsuitable recipes. Confirm pantry quantities, equipment and dietary exclusions for three people. Require ingredients on hand and at most 30 minutes including preparation. A family preference for mild dishes can outweigh personal spice preferences.
+- **Action and evidence.** Use only permitted household information. Show portions, quantities, equipment, steps and total time for an eligible meal. Explain which preferences affected selection. Avoid sharing anyone’s dietary details externally without permission.
+- **Recovery.** Ask about uncertain stock or ingredient restrictions. If nothing fits, explain the limiting ingredient or time. Offer a separate shopping list only as an alternative. Never silently substitute, relax exclusions or place an order.
+- **Coverage.** Covered F12, F23–F24, F42, F47, F49. Partial memory cannot confirm stock. Refine ingredient confirmation. Additional pantry matching and meal optimization need approval. Depends on current inventory and reliable recipe details.
