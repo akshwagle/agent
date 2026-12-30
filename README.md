@@ -6,6 +6,14 @@ People across professions spend time switching between applications, reconciling
 
 ## Product status
 
+**Reference-driven development strategy — Documentation and permanent development conventions approved by project owner. The approved technology stack and architecture remain unchanged. External-component adoption, application implementation and verification experiments remain pending.**
+
+**Competitive analysis — Documentation approved by project owner. Application implementation and competitive validation remain pending.**
+
+The project owner confirmed completion of all 21 foundation milestones and publication of the [foundation commit](https://github.com/akshwagle/agent/commit/adbe23120c0da283791347ea2af48f708516128d). This repository contains planning documents only. The [approval record](docs/PROGRESS.md#2026-12-28--competitive-analysis-approval) covers the research and proposed validation plan. See the [current handoff](AI_CONTEXT.md#current-task-and-authorization) for authorization.
+
+### Historical status at the pre-commit review
+
 [Step 20 — Keep PROGRESS.md current](docs/PROGRESS.md#2026-12-27--step-20-formal-owner-approval) is the latest approved milestone. **Completed — Documentation approved by project owner. Implementation and verification experiments remain pending.** The project contains planning documents only. No application has been implemented. All 84 experiments and the 15 supplementary journey specifications remain unexecuted.
 
 The [Step 19 decision audit](docs/DECISIONS.md#step-19-decision-register) covers D01–D95. All 14 documentation checks passed, including the [independent decision defence](docs/PROGRESS.md#step-19--independent-decision-defence-evaluation).
@@ -13,6 +21,14 @@ The [Step 19 decision audit](docs/DECISIONS.md#step-19-decision-register) covers
 The [Step 20 evaluation](docs/PROGRESS.md#2026-12-27--evaluate-the-step-20-handoff) records all 14 documentation checks as passed, including independent handoff validation (S20-12). [Step 21](docs/ROADMAP.md#step-21--create-the-first-git-commit) is in progress. The independent teammate assessment passed and the coordinator evaluated the findings. The owner confirmed the privacy choices. The [Stage D candidate](docs/PROGRESS.md#2026-12-27--prepare-the-stage-d-commit-candidate) awaits the owner’s review of the full staged diff and separate authorization for the first local commit. No commit or publication has occurred.
 
 A [worked Android journey](docs/ARCHITECTURE.md#step-14-complete-user-journey) shows how a user could turn authorized Slack messages into verified Calendar entries while their Mac is unavailable. The design also supports parallel tasks, scheduling, interruptible voice, user-controlled memory and permission-aware integrations across professions. Compare the [acceptance specifications](docs/REQUIREMENTS.md#step-14-journey-acceptance-specifications) with the [provider evidence and limitations](docs/TECH_STACK.md#step-14-journey-evidence).
+
+## Competitive positioning
+
+A cross-device personal AI agent designed to coordinate phones, computers, cloud services and multiple AI models through permission-controlled integrations, with user-configurable execution and personal data policies.
+
+OpenClaw and OpenAI Dots already support substantial delegated work. Our design aims to let people finish eligible tasks on a disconnected device, correct an individual memory and verify what a connected service actually changed. The [detailed comparison](docs/TECH_STACK.md#capability-comparison) and [proposed evaluation](docs/ROADMAP.md#proposed-competitive-evaluation) distinguish documented overlap from untested opportunities.
+
+For the [approved development workflow](docs/PROGRESS.md#2026-12-30--reference-driven-development-strategy-approval), see the [feature reference map](docs/ROADMAP.md#feature-reference-map), [reuse register](docs/TECH_STACK.md#engineering-reference-and-reuse-register) and [engineering review steps](docs/BEST_PRACTICES.md#reference-driven-development).
 
 ## Start here
 

@@ -10,6 +10,12 @@ Students could plan study sessions from email and calendars. Developers could co
 
 Demand, time savings and willingness to pay remain unmeasured.
 
+### Competitive context
+
+OpenClaw and OpenAI Dots are direct competitors. Both already coordinate tools, background tasks, memory and voice. Potential differences include independent phone execution, joint model and device selection, granular memory controls, trusted app matching, verifiable outcomes, privacy enforcement and safe voice corrections. Onboarding affects all seven.
+
+Use the [official evidence](docs/TECH_STACK.md#official-competitive-source-register) and [coverage map](docs/REQUIREMENTS.md#competitive-traceability). Recheck current sources and validate behavior before making comparative claims. Refinements beyond approved requirements remain proposals. The [12 comparisons](docs/ROADMAP.md#proposed-competitive-evaluation) are documented proposals with zero runs.
+
 ## Release and commercial constraints
 
 One AI-assisted developer has a one-month internal milestone. Initial development and internal testing each have a ₹0 budget. The [27 proposed Must items](docs/ROADMAP.md#must-have) need day-30 feasibility review. Public launch requires the [complete agreed experience](docs/ROADMAP.md#later-versions-and-public-launch-v10).
@@ -34,9 +40,23 @@ Eligible cloud work can continue while a Mac sleeps. Queue steps requiring unava
 
 ## Current verified status
 
+**30 December 2026 IST.** The [strategy approval](docs/PROGRESS.md#2026-12-30--reference-driven-development-strategy-approval) makes the [development convention](docs/BEST_PRACTICES.md#reference-driven-development) and [assistant instruction](AGENTS.md#reference-driven-development) permanent. The six external components remain research candidates.
+
+**2026-12-28 IST.** The owner confirmed the published 21-step foundation. Local HEAD and the local origin/main reference both identify `adbe23120c0da283791347ea2af48f708516128d` at review. The [owner approval](docs/PROGRESS.md#2026-12-28--competitive-analysis-approval) supersedes the pending review label in the dated research snapshot. The Stage D handoff below and in AGENTS.md is historical.
+
+### Historical status before the foundation commit
+
 [Step 20](docs/PROGRESS.md#2026-12-27--step-20-formal-owner-approval) is the latest formally approved milestone. Documentation approval leaves decision statuses and unresolved proposals unchanged. Planning only, without application files. There are 98 functional and 67 non-functional requirements and 95 decision records. All 84 experiments, 18 release scenarios and 15 supplementary journey specifications remain unexecuted.
 
 ## Current task and authorization
+
+**Competitive analysis — Documentation approved by project owner. Application implementation and competitive validation remain pending.**
+
+**Reference-driven development strategy — Documentation and permanent development conventions approved by project owner. The approved technology stack and architecture remain unchanged. External-component adoption, application implementation and verification experiments remain pending.**
+
+Wait for the owner’s next instructions. The next assignment is a narrowly scoped implementation plan for the first coding milestone. No implementation, installation, external adoption, trials, staging, commits or publication are authorized.
+
+### Earlier Stage D authorization
 
 **Steps 01–20 are complete and formally approved. [Step 21](docs/ROADMAP.md#step-21--create-the-first-git-commit) is in progress.** The [Stage D handoff](docs/PROGRESS.md#2026-12-27--prepare-the-stage-d-commit-candidate) records the owner’s privacy choices and disclosure review. The project owner must personally review the final staged diff and the [teammate findings](docs/PROGRESS.md#findings-and-follow-up) before separately authorizing the first local commit.
 
@@ -53,5 +73,11 @@ Earlier assessment assignments are historical. No commit has been created. Remot
 [README](README.md), [assistant rules](AGENTS.md), [requirements](docs/REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [technology qualifications](docs/TECH_STACK.md), [engineering practices](docs/BEST_PRACTICES.md), [decisions](docs/DECISIONS.md), [roadmap](docs/ROADMAP.md) and [progress](docs/PROGRESS.md). Approved sources govern. Report conflicts.
 
 ## Handover
+
+**[First coding milestone](docs/ROADMAP.md#feature-reference-map).** Minimal TypeScript and Hono backend with a health-check endpoint and automated verification using the approved stack. Identity, authentication, device pairing and permission management follow that foundation. Preserve the feature-by-feature learning workflow and [existing roadmap](docs/ROADMAP.md#30-day-schedule).
+
+For each authorized feature, start with the approved requirements, stack and boundaries. Use the [reference register](docs/TECH_STACK.md#engineering-reference-and-reuse-register) to compare original work with licensed reuse, adaptation, integration or deferral. Propose a measurable user benefit and obtain plan approval before coding. Explain the code, verify behavior, document the evidence and present the diff for separate Git review.
+
+### Historical pre-commit handover
 
 [Step 21 · Stage D · 2026-12-27 IST](docs/PROGRESS.md#2026-12-27--prepare-the-stage-d-commit-candidate). Await owner review and explicit commit authorization. Reverify any changed candidate before committing.

@@ -1,5 +1,9 @@
 # Technology decisions and evidence
 
+[Engineering reference and reuse register](#engineering-reference-and-reuse-register) · [Candidate checks](#reusable-component-candidates) · [Revisions and security limits](#revision-and-security-notes)
+
+[Competitive analysis](#competitive-analysis) compares documented OpenClaw and OpenAI Dots behavior with this project’s plans. [Official sources](#official-competitive-source-register) and [proposed validation](ROADMAP.md#proposed-competitive-evaluation) are separate from technology selection.
+
 **Step 14.** **Completed — Documentation approved by project owner. Implementation and verification experiments remain pending.** The [journey evidence](#step-14-journey-evidence) covers HTTP acceptance, transaction rollback, Slack access, Calendar verification and Android recovery. Approved selections and experiment definitions are unchanged.
 
 **Step 13.** **Completed — Documentation approved by project owner. Implementation and verification experiments remain pending.** The [data modelling comparisons and evidence](#step-13-data-modelling-evidence) preserve the approved stack. All project experiments remain pending. Earlier handoffs below reflect their respective milestones.
@@ -1147,3 +1151,433 @@ The Calendar correlation and MCP token audience checks remain proposals. The Bul
 | [Calendar events.insert · supplemental](https://developers.google.com/workspace/calendar/api/v3/reference/events/insert) | Optional client IDs have format and uniqueness rules. Collisions may escape detection at creation. The Google event ID and iCalUID are distinct. | Qualify a stable provider correlation per logical operation before relying on it. Preserve that mapping across an uncertain send. | A caller ID cannot establish exactly-once execution. Verify encoding, collisions, delayed visibility and field matching separately. The E43 and E52 coverage gap remains open. |
 
 **Coverage for owner review.** E41, E44 and E52 address resource pressure and workflow failure. They do not establish provider-specific behavior when a permitted message recurs on two pages, a later page is throttled, or an event list is incomplete. For F23, F24, F33, F34, NF13 and NF35, consider a synthetic multi-page case with a repeated source, a delayed page, a changed grant and a pre-existing recurring instance. Require no out-of-scope read, premature absence claim or duplicate creation. This is a proposed extension only. It changes no experiment definition.
+
+## Competitive analysis
+
+**Research snapshot · 2026-12-28 IST · Documentation only, awaiting owner review.** The strongest question for this project is what a person can safely finish when one device, one permission or one provider disappears. Both competitors already delegate across tools. Test whether users can keep a private step on the right device, understand what happened and recover without repeating an external action.
+
+[Competitor profiles](#competitor-profiles) · [Comparison](#capability-comparison) · [Opportunities](#differentiation-opportunities) · [Sources](#official-competitive-source-register) · [Requirements](REQUIREMENTS.md#competitive-traceability) · [Architecture](ARCHITECTURE.md#competitive-architecture-mapping) · [Proposed comparisons](ROADMAP.md#proposed-competitive-evaluation)
+
+### Method and evidence boundaries
+
+The review followed the supplied official URLs, checked redirect destinations and compared product announcements with operating guides, safety documentation and the OpenClaw repository. OpenAI documentation search and page retrieval supplemented the public pages. Specific operating instructions govern scope where launch examples are broader. Source keys link to the material used. The [register](#official-competitive-source-register) records access, qualifications and alias URLs. Keys identify sources only.
+
+Keep the client, coordinator, inference provider, data store and machine performing the action separate. A phone can submit a request without executing it. A model can run remotely even when a tool reads a local file. An activity entry alone cannot confirm a provider changed its records. Evaluate these distinctions per operation, version, permission, configuration and plan.
+
+This review used no accounts, installations, private datasets, live product trials or measurements. Publisher descriptions do not establish observed success, relative quality, compatibility, price, safety, capacity, popularity or uniqueness. Unknowns remain open. Recheck sources, versions, availability and task-level results before any product claim. The earlier technology scores and selections stand.
+
+### Competitor profiles
+
+**OpenClaw.** The open-source assistant is organized around a Gateway that can run on a Mac or an always-on remote host. Clients and paired nodes expose distinct commands. Configurable cloud workers can execute commands and change files while model turns remain with the Gateway. A node can separately expose an inference tool. A remote Gateway keeps eligible work moving while a laptop sleeps [OC01] [OC02] [OC03] [OC05] [OC06] [OC24] [OC29] [OC31].
+
+Its strengths include configurable providers, local model recommendations, failover, agent workspaces, MCP, the ClawHub ecosystem, editable memory, live delegation and resumable workflows [OC08] [OC09] [OC11] [OC12] [OC14] [OC18] [OC19] [OC25] [OC27]. Operators must arrange availability and review what leaves each host. Android requires a running Gateway for agent connectivity. It queues unsent messages and can fall back to on-device speech playback. A reachable LAN Gateway with suitable local models and tools could still serve eligible requests without public internet [OC08]. Neither case demonstrates a phone completing an agent task in isolation [OC04] [OC20] [OC21].
+
+**OpenAI Dots.** The managed assistant already covers much of the intended experience. It can research proactively, work on a dedicated cloud computer, coordinate parallel agents, use plugins, make calls, handle recurring assignments and show progress across clients. OpenAI can use multiple models for different parts of the work. A release-specific safety study does not pin the current model mix [OA01] [OA02] [OA03] [OA06] [OA08] [OA09] [OA14]. Proactive research can consult permitted sources and write private notes. It cannot itself send to others, write through plugins or drive a browser or computer. Follow-up actions face separate permission checks [OA05].
+
+Local computer access starts disabled and requires a connection. A user can enable several computers and assign a separate thread to each. The relevant machine needs connectivity and the app open. Cloud coordination may still process context. The managed service reduces operator setup, with availability, access and usage varying by workspace or plan [OA04] [OA10] [OA11] [OA12].
+
+**Memory recheck.** Shared ChatGPT Memory and a dot's saved context have different controls. Context can pass both ways. Disabling sharing or disconnecting a plugin stops the corresponding future flow without necessarily purging retained notes. Feedback can influence subsequent notes. The owner currently cannot directly inspect, edit or delete an individual dot memory. The documented way to start deletion of the dot's own saved memories is to delete that dot. This ends access and begins a process. Separate ChatGPT memories, files, conversations, delegated threads and schedules require their own review. An Enterprise compliance summary can omit details and confers no item deletion control [OA04] [OA05] [OA08] [OA10].
+
+### Capability comparison
+
+| Key | Classification | Reading rule |
+|---|---|---|
+| D | Documented | The official source describes this capability within its stated scope. |
+| C | Conditional or partially supported | Check plan, OS, route, permissions or narrower behavior. |
+| X | Available through configuration or extensions | Requires a specific setup, provider, tool or extension. |
+| ? | Not established in reviewed documentation | The linked material is the nearest evidence. Absence of documentation cannot exclude support. |
+| P | Planned in our project | Existing direction. No implementation or verification is implied. |
+| R | Proposed for future owner review | Requires separate approval. No change to scope, scores, requirements or decisions. |
+
+Each competitor cell describes the named surface only. The final column uses the [existing requirements and qualifications](REQUIREMENTS.md#competitive-traceability).
+
+#### A. Architecture
+
+| Capability | OpenClaw | OpenAI Dots | Our personal agent |
+|---|---|---|---|
+| Deployment | D Self-hosted open source, local or remote Gateway [OC01] [OC23] [OC24] | D Managed dot with a dedicated cloud computer [OA09] | P Native clients plus managed cloud services |
+| Native devices | D macOS app and Android companion nodes [OC04] [OC05] | D ChatGPT desktop, iOS and Android entry points [OA04] | P Native macOS and Android, behavior subject to qualification |
+| Service dependency | C Agent connection requires the Gateway, which can be local [OC02] [OC04] [OC05] | C Cloud coordination even for some connected computer work [OA10] [OA11] | P Cloud connectivity only where a step needs it, subject to valid authority |
+| Cross-device work | C Paired nodes expose device commands [OC03] [OC13] | C Delegate from a phone to enabled computers, one per thread [OA11] | P One agent, authorized dispatch and synchronized status across devices |
+| Background execution | X Gateway jobs, delegated agents and remote workers [OC06] [OC26] [OC39] | D Work continues between conversations [OA08] [OA09] | P Durable cloud work and eligible local background steps within OS limits |
+| Independent local execution | C Local Mac Gateway with suitable models and tools. ? Standalone Android agent [OC04] [OC05] [OC08] | C Opt-in connected computer and select phone tools. ? Isolated Android agent [OA10] [OA11] | P Eligible work on a capable device, independent of another host |
+| Adaptive offline operation | C Android outbox and local functions, web drafts and reconnect [OC04] [OC21] | C Cloud continues without the laptop. ? Disconnected phone completion [OA09] [OA11] | P Execute safe local steps, queue missing resources and reconcile updates |
+| Dynamic placement | X Automatic paired-host selection or constrained machine choice [OC07] [OC30] | C Cloud and connected computer threads. ? General policy optimizer [OA11] | P Select data location, inference and executor separately for each step |
+
+#### B. AI intelligence
+
+| Capability | OpenClaw | OpenAI Dots | Our personal agent |
+|---|---|---|---|
+| Provider independence | D Multiple model backends [OC27] | ? User substitution of other orchestration providers [OA01] [OA09] | P Model-independent orchestration over eligible adapters |
+| Personal model keys | X Compatible keys or provider sign-in [OC27] | ? Bring a model key to power the dot [OA01] [OA04] | P Optional authorized credentials and explicit consent for charges |
+| Managed model access | X Configured broker with scoped access [OC28] | D Access through eligible ChatGPT plans [OA09] | P Platform default, availability and economics unverified |
+| Local models | X Local backend or node-hosted inference tool [OC08] [OC31] | ? Replacing dot inference with a local model [OA10] [OA11] | P Optional compatible local inference |
+| Model failover | X Credential rotation and model fallback chain [OC09] | ? User-configurable failover chain [OA01] [OA06] | P Recheck grants, quality and quota on fallback |
+| Automatic selection | X Provider routing including OpenRouter auto [OC10] | D OpenAI can use different models for parts of the work. ? Selection rules [OA01] | P Select an eligible model per step |
+| Hardware awareness | C Local model recommendations during setup [OC08] | ? Hardware-based model choice for the dot [OA01] [OA11] | P Check executor and model fit separately |
+| Cost-aware routing | X Provider price constraints, broker limits [OC10] [OC28] | C Plan allowances. ? Per-step price routing [OA09] [OA12] | P Apply spending limits before comparing eligible costs |
+| Privacy-aware routing | X Data-collection constraints on supported routes [OC10] [OC29] | C App and admin controls. ? User policy over inference destinations [OA05] [OA10] [OA12] | P Deny forbidden data paths through every fallback |
+
+#### C. Application ecosystem
+
+| Capability | OpenClaw | OpenAI Dots | Our personal agent |
+|---|---|---|---|
+| MCP | D Client tools and a scoped conversation server [OC11] [OC32] | C Enterprise reports connected-app MCP calls. ? Arbitrary user-supplied servers [OA10] | P MCP-first alongside APIs, no general server claim |
+| Third-party plugins | X Extensible plugins and skills [OC12] [OC23] | C Supported third-party connections through plugins [OA04] [OA11] | P Reviewed, grant-scoped integrations |
+| Integration discovery | D Searchable ClawHub registry [OC12] | D Browse supported plugins and connect apps [OA04] [OA11] | P Catalog search and authorized tool discovery |
+| Installed app matching | X Interactive Mac suggestions, optional node inventory [OC35] [OC36] | ? Automatic inventory-to-plugin matching [OA04] [OA11] | R Permission-limited matching with compatibility evidence [OS01] [OS02] |
+| Authorization | C Tool policy, node grants and command approvals [OC13] [OC34] | C App connections, action rules and workspace restrictions [OA05] [OA12] | P Separate tool scope, account grant and exact action approval |
+| Background API work | X MCP tools and scheduled jobs [OC11] [OC39] | C Connected tools with separate restrictions for proactive reads [OA05] [OA08] | P Prefer permitted background APIs and MCP |
+| Browser interaction | X Managed or attached browser [OC33] | C Cloud browser with separate sign-ins [OA09] [OA11] | P Authorized integration or interruptible GUI fallback where supported |
+| Device control | C Per-node capabilities and host policy [OC03] [OC13] [OC34] | C Optional computer use and OS access controls [OA05] [OA11] | P Permission-gated, conflict-aware local operations |
+
+#### D. Memory and privacy
+
+| Capability | OpenClaw | OpenAI Dots | Our personal agent |
+|---|---|---|---|
+| Persistence | D Indexed workspace memory [OC14] | D Own notes plus shared ChatGPT context [OA04] [OA05] [OA08] | P Authorized durable memory with a disable control |
+| Personal preferences | D Editable user model [OC15] | D Learns from interaction and connected context [OA04] [OA08] | P Explicit preferences and authorized learning |
+| Project context | C Workspace and agent separation [OC15] [OC25] | C Ongoing work across projects. ? Hard isolation by project [OA08] [OA09] | P Project references and workspace boundaries |
+| Proactive suggestions | C Standing intents, scheduled checks [OC16] [OC39] | D Proactive research and suggestions within read restrictions [OA05] [OA08] | P Optional contextual prompts, dismissal and disablement |
+| Correction | D Edit workspace notes [OC14] [OC15] | C Feedback can update context. FAQ excludes direct edits to individual dot memories [OA05] [OA08] | P Correct one entry and observe subsequent retrieval |
+| Individual deletion | C Manual edits or session-based forgetting with limits [OC14] [OC37] | C Shared controls separate. FAQ excludes deleting one saved dot memory [OA04] [OA05] | P Remove the chosen memory from active retrieval |
+| Local and cloud storage | X Gateway and workspace location under operator control, external providers possible [OC20] | C Cloud context and separate file locations. ? Local-only dot memory [OA05] [OA10] | P User storage and sync rules, local-only derivatives stay local |
+| Retention | C Workspace files and bounded job history [OC20] [OC39] | C Context can last for the life of the dot, copies have separate rules [OA05] [OA10] | P Govern retention and deletion. R Per-entry duration choices |
+| Source transparency | C Tracked session provenance [OC37] | C Enterprise summary is partial. ? Per-entry provenance for owners [OA05] [OA10] | P Authorized provenance. R Expanded source fields |
+| Cross-device deletion | ? Full propagation to disconnected devices and copies [OC37] | ? Per-item convergence across offline copies [OA05] [OA10] | P Reapply deletions at reconnect and restore, timing unverified |
+| User permissions | X Scoped tools and host approvals [OC11] [OC34] | D Permission rules, reviews and connected-app controls [OA05] [OA13] | P User, workspace, device and action grants with revocation |
+
+#### E. Execution reliability
+
+| Capability | OpenClaw | OpenAI Dots | Our personal agent |
+|---|---|---|---|
+| Task persistence | C Sessions and eligible restart recovery [OC07] [OC38] | D Continuing tasks and recorded activity [OA04] [OA08] | P Durable admission, stable task identity |
+| Parallel execution | X Concurrent sub-agents with limits [OC26] | D Parallel background agents [OA08] | P Unlimited assignment with bounded concurrency and dependencies |
+| Scheduling | X Cron jobs and controls [OC39] | D Recurrence and supported triggers [OA08] | P One-time, recurring and event-based work with missed-run handling |
+| Recovery | C Restart checks, saved sessions, optional Lobster resume [OC07] [OC19] [OC38] | C Work can resume or be redirected. ? Durable crash recovery semantics [OA08] [OA13] | P Recover state, recheck authority and reconcile effects |
+| External verification | C Delivery records distinguish uncertain outcomes. ? General provider read-back [OC40] | C Activity and tool results. ? Provider-confirmed final state across tools [OA04] [OA10] | P Require evidence for each claimed effect |
+| Duplicate prevention | C Request keys and delivery-specific retry guards [OC02] [OC40] | ? Cross-tool replay guarantees [OA10] [OA13] | P Deduplicate admission and verify uncertain external writes before retry |
+| Cancellation | C Scoped stop and live steering [OC18] [OC26] | D Main work, delegates and schedules have distinct controls [OA13] | P Stop eligible work and report residual effects. R Group scope |
+| Partial success | C Delivery guards for partial sends [OC40] | C Task-level progress. ? Standard mixed-effect summary [OA04] [OA13] | P Accurate known and unknown effects. R Aggregate rules |
+| Execution history | D Session and scheduled run views [OC39] [OC43] | D Task timelines [OA04] [OA13] | P Account-scoped history, tools, outcomes and evidence |
+
+#### F. Voice
+
+| Capability | OpenClaw | OpenAI Dots | Our personal agent |
+|---|---|---|---|
+| Voice commands | D Talk voice input [OC17] | D Calls and supported voice channels [OA14] | P Voice commands and clarification |
+| Wake word | X Editable wake words on supported platforms [OC41] | ? Configurable assistant wake word [OA14] | P Opt-in wake with visible microphone state |
+| Continuous interaction | C Talk loop and live sessions by route [OC17] [OC18] | D Live calls during ongoing work [OA14] | P Interruptible full-duplex sessions with consent |
+| Interruptible execution | C Interrupt playback and steer or cancel work [OC18] [OC42] | C Redirect or stop tasks separately from ending a call [OA13] [OA14] | P Separate speech interruption, cancellation and compensation |
+| Safe preparation during speech | ? Revision-bound early work from partial speech [OC18] | ? Safe pre-completion dispatch in Dots [OA05] [OA14] | P F95 permits only eligible authorized early steps |
+| Incremental correction | C Live steering. ? Invalidation of every stale approval [OC18] | C Clarify or redirect. ? Revision-bound approvals on correction [OA13] [OA14] | P F96 invalidates superseded plans and approvals |
+| Voice across devices | C Live delegation and connected nodes, route dependent [OC03] [OC18] | C Calls and remote delegation, exact voice path varies [OA11] [OA14] | P Revalidate at each supported device and action |
+
+#### G. User experience
+
+| Capability | OpenClaw | OpenAI Dots | Our personal agent |
+|---|---|---|---|
+| Initial setup | D Guided setup and Mac onboarding [OC01] [OC05] | D In-app creation and configuration [OA04] | P Sign in, connect a permitted app and delegate without a personal key |
+| Technical knowledge | C Hosted machine and model setup vary by path [OC01] [OC27] | C Managed start, extra setup for local computer use [OA04] [OA11] | P No server administration for ordinary users. R Guided first task |
+| Infrastructure management | C Operator maintains Gateway and optional compute [OC06] [OC24] | D Managed computer, user maintains connected devices [OA09] [OA11] | P Cloud operations fall to the project, with local clients |
+| Model configuration | X Provider, fallback and local options [OC08] [OC09] [OC27] | D Managed selection. ? Owner-defined provider rules [OA01] [OA09] | P Optional personal routes and default access |
+| Finding integrations | C Registry and Mac recommendations [OC12] [OC35] | D Plugin selection in the assistant [OA04] [OA11] | P Search and permission preview. R Compatible app suggestions |
+| Unified task dashboard | C Browser console for sessions and jobs [OC43] | D Activity with task timelines [OA04] [OA13] | P Filterable task status, environment and synchronized evidence |
+| Privacy management | X Workspace location, command controls and memory edits [OC14] [OC20] [OC34] | C Shared memory settings, permissions and dot reset [OA04] [OA05] | P Explicit memory, placement and grant controls. R Named profiles |
+| Cost transparency | C Tokens and available estimates [OC22] [OC28] | C Usage allowances and scoped admin reporting [OA09] [OA12] | P Attributable usage and budget enforcement. R Up-front route estimates |
+
+### Differentiation opportunities
+
+These are preliminary strategic judgments about usefulness if delivered. They carry no measured market ranking or engineering commitment. The main exposure for a solo developer is maintaining native parity, permission correctness and recovery across changing third-party interfaces while funding inference. Reconsider a proposed advantage if an equivalent competitor configuration delivers the same verified outcome with similar setup and privacy, if a control adds confusion, or if the extra compute is unaffordable. Each opportunity links to the same [coverage table](REQUIREMENTS.md#competitive-traceability), [design map](ARCHITECTURE.md#competitive-architecture-mapping) and [schedule and review items](ROADMAP.md#competitive-differentiation-mapping). The observations below would support or weaken each hypothesis. All remain untested.
+
+#### Independent on-device execution
+
+**Very high potential · High complexity.** A traveler should know which requests can finish without the laptop or network. OpenClaw has paired hosts, local models and an Android outbox. Dots can work with the laptop off and reach enabled computers [OC03] [OC04] [OC08] [OA09] [OA11]. A useful distinction would be a supported phone operation that finishes with neither internet nor a reachable Gateway.
+
+**Planned.** Show the executor and pending state. A capable Android phone could search authorized cached material while isolated. Separately, an online cloud worker could handle permitted integrations while a confidential file waits for the Mac. A powered-off Mac does no local work. Offline clients cannot reach cloud APIs. **For review.** Publish a per-device list of tested offline operations. This depends on OS background limits, local data, battery, grants and conflict handling. A stale grant can make an apparently available operation unsafe.
+
+**Observe.** Separate isolated, LAN-only and restored runs. Confirm fresh local output and its origin before reconnect, no restricted transfer and one reconciled result afterward. A cached answer or outbox entry alone fails to demonstrate independence.
+
+#### Unified model and execution routing
+
+**Very high potential · Very high complexity.** Choosing a provider still leaves the user to decide where data and tools may run. OpenClaw already combines multiple providers, failover, cloud workers, host selection and provider routing. Dots assigns work across managed models and computers [OC06] [OC07] [OC09] [OC10] [OC27] [OA01] [OA11]. The opportunity is to coordinate all three [routing decisions](ARCHITECTURE.md#three-routing-decisions) consistently per step.
+
+**Planned.** Filter by data sensitivity, privacy, permissions, required tools, model capability, minimum quality, device capability and connectivity. Within eligible options consider task complexity, expected reliability, latency, cost and available resources. Priority affects scheduling within budgets and dependencies. F60 permits only compatible, authorized device overrides. F74 shows the environment and F92 explains an unavailable route. **For review.** Show a successful choice in plain language, for example “Processed on this Mac because the file must stay here.” Keep prompts, contents, identities and private reasoning out of explanations. Exact weights and estimates remain open.
+
+**Observe.** Withdraw a preferred model or host and compare eligible alternatives under changed quotas. Confirm a valid new pair or a visible wait or block, with no prohibited request or charge. Stale capability data or poor estimates could eliminate the benefit.
+
+#### Automatic application-to-plugin matching
+
+**High potential · High complexity.** Users may know an app without knowing its connector. OpenClaw already suggests plugins and skills from installed Mac apps during interactive setup and checks compatibility metadata. Dots exposes supported plugins [OC12] [OC35] [OC36] [OA04] [OA11]. The useful question is whether people can identify a trusted, compatible route without unnecessarily sharing their inventory.
+
+**Planned.** Show catalog capabilities and permissions, verify eligible tools and require an explicit grant. **For review.** With consent, discover only OS-visible apps, preferably match locally against trusted records, then check publisher, version and supported operations for an official API, MCP server or approved local connector. Explain the evidence and disclose any proposed transfer before it occurs. Offer a scoped connection flow. Distinguish hidden or unverified apps from known incompatibility and offer separately authorized fallback only where supported.
+
+**Observe.** Test similar names, restricted visibility, stale records and incompatible plugins. Check for correct recommendations, useful unsupported states, zero unsolicited installations and no implicit permissions. Platform filters and supply-chain changes make exhaustive matching unreliable [OS01] [OS02].
+
+#### Granular personal memory controls
+
+**Very high potential · High complexity.** People need to repair a wrong preference without losing unrelated context. OpenClaw offers editable files and session-based forgetting. Dots distinguishes shared controls, adaptive notes and dot reset [OC14] [OC37] [OA04] [OA05] [OA08]. A visible per-entry correction that survives reconnect would be meaningful even where manual editing already exists.
+
+**Planned.** Use only authorized app information, assigned tasks and prior interactions. Respect project and workspace scope, learning and personalization settings, authorized provenance, local-only storage and permitted device sync. Let users inspect, correct or remove a memory while retaining their agent. **For review.** Combine these controls in one view with more source detail, selectable retention durations and per-device access previews. Do not collect ambient activity.
+
+**Observe.** Correct one entry and delete another. Query the original device, a delayed replica and a restored index. Check the untouched control entry, source grants and pending cleanup. Stale embeddings, backups or re-import could revive a fact. Active exclusion, physical removal and deletion at an external source have different evidence.
+
+#### Verified and recoverable execution
+
+**High potential · Very high complexity.** A user should know whether to retry when a Calendar write loses its reply. OpenClaw has request keys, recovery, resumable workflows and guarded delivery. Dots exposes timelines and controls [OC02] [OC19] [OC38] [OC40] [OA04] [OA13]. Consistent evidence for each real-world outcome across connectors is the testable opportunity.
+
+**Planned.** In the [Slack-to-Calendar journey](ARCHITECTURE.md#step-14-complete-user-journey), show accepted or pending work separately from an attempted action. Distinguish confirmed creation, an already completed effect, denial, known failure and an unknown outcome. If only some events are confirmed, report each result and the partial completion honestly. **For review.** Agree any common cross-connector layout, group cancellation semantics, aggregate rules and evidence lifetime separately.
+
+**Observe.** Drop both admission and provider replies in separate runs. Inspect durable history, provider records and authorization on recovery. No blind replay on timeout. Incomplete visibility can require manual review. Never assume exactly-once external writes or that cancellation undoes completed effects.
+
+#### Privacy-aware multi-provider execution
+
+**High potential · High complexity.** People may permit a cloud calendar read but forbid uploading the associated document. OpenClaw offers operator control and route filters. Dots has permission rules and optional computer access with cloud coordination [OC10] [OC20] [OA05] [OA10] [OA11]. Enterprise guidance for Dots specifically distinguishes plugin restrictions from rights in a separately signed-in browser [OA10]. The opportunity is a comprehensible policy that follows each data item through storage, inference, execution, diagnostics and retry.
+
+**Planned.** Enforce grants in trusted code at every boundary. Keep restricted material and derivatives local. Queue unavailable resources and block denied routes, even after fallback. **For review.** Preview Local-only, Adaptive privacy or Performance within allowed limits as possible profiles. These and the earlier D23 examples are proposals. Names, defaults and UI remain open. No profile can broaden consent implicitly.
+
+**Observe.** Force a local failure and a revocation during retry. Check that switching from an API to a signed-in browser cannot bypass a denied action. Inspect permitted destinations, logs and delayed uploads using synthetic markers. Any prohibited transfer invalidates the claim. Local execution still faces host compromise, other software and backup risks.
+
+#### Safe real-time voice execution
+
+**High potential · Very high complexity.** A speaker may revise a request after work has started. OpenClaw offers live steering and speech interruption. Dots supports live calls and background delegation with separate stop controls [OC17] [OC18] [OC42] [OA08] [OA13] [OA14]. Skydive illustrates live computer interaction in a different product [OA07]. The opportunity is consistent handling of partial intent, approval revisions and actual effects across devices.
+
+**Planned.** As the user describes meetings, stream recognition and begin a permitted independent calendar read. If Tuesday becomes Thursday, cancel obsolete preparation where possible, discard stale results and invalidate the Tuesday plan and approvals. Clarify ambiguity and obtain any required authorization for the revised event before creation. Let the user interrupt spoken output. Report any effect that already occurred or remains uncertain. **For review.** Preview the current date and approval revision during speech. New timing thresholds need approval.
+
+**Observe.** Measure early read start separately from correction handling. Deliver a late transcript, retry and old approval after reconnect. Require no premature or superseded write. Recognition errors, device lag and provider races limit responsiveness.
+
+#### Simplified onboarding across all seven opportunities
+
+**High potential · High complexity including operations.** OpenClaw has guided setup and Dots has a managed entry path [OC01] [OC05] [OA04] [OA09]. Fewer configuration decisions could help ordinary users. This advantage needs a usability comparison.
+
+**Planned.** Sign in, connect one app, review understandable permissions and delegate without running a server or entering a personal AI key. Offer compatible credentials and local models optionally. **For review.** Give users a guided first task with a privacy preview and explain cost before optional paid use. Measure unaided setup, understanding, recovery from denial and attributable usage. Evaluate NF37 and NF38 separately.
+
+The service operator would bear model access, abuse prevention, quotas, support and recovery costs. At ₹0 for initial development and ₹0 for internal testing, managed access may be infeasible for some trials. Record blocked tests. The introductory 500-user cohort provides no evidence of affordable production capacity. Keep subscriptions, funding and provider terms open. No automatic charge or assumption that free tiers suffice.
+
+### Official competitive source register
+
+**Access date for every row · 2026-12-28 IST.** OC identifies OpenClaw. OA identifies OpenAI Dots except OA07, which covers OpenAI Skydive. OS identifies the named OS vendor. “Read” means the public content was accessible. “Redirect” links the supplied address beside the destination actually read. OC01–OC23 and OA01–OA07 cover all 30 starting URLs. The remainder qualify claims or platform limits. Titles link to the reviewed text.
+
+#### OpenClaw
+
+| Source | Title | Access | Capability | Supported finding | Limitation |
+|---|---|---|---|---|---|
+| OC01 | [OpenClaw Docs][OC01] | Read | Setup and hosting | Guided setup connects channels to a self-hosted Gateway and web dashboard. | The operator still needs a working host and model access. |
+| OC02 | [Gateway architecture][OC02] | [Redirect](https://docs.openclaw.ai/architecture), read destination | Control and retry | Clients and nodes connect over WebSocket. Send and agent requests require idempotency keys. | A request key cannot confirm a downstream write. |
+| OC03 | [Nodes][OC03] | Read | Device work | Paired nodes advertise specific commands and can run work on another machine. | Availability and permissions differ by host and command. |
+| OC04 | [Android app][OC04] | Read | Phone dependency | Companion requires a running Gateway. Offline outbox, uncertain-send review, local speech playback fallback and optional app visibility are documented. | Queued sends do not prove independent offline agent execution. A LAN Gateway may still work without internet. |
+| OC05 | [macOS app][OC05] | Read | Desktop setup | The app can start a local Gateway or connect remotely and detect eligible model access. | Local features depend on host availability and granted permissions. |
+| OC06 | [Cloud Workers][OC06] | Read | Remote jobs | A configured Crabbox backend leases a machine for commands and file changes. | The Gateway retains the model and transcript role. Compute and storage need provisioning. |
+| OC07 | [Cloud Sessions][OC07] | [Redirect](https://docs.openclaw.ai/plan/runners), read destination | Placement | Auto selects a qualifying paired host. Sessions can wait for reconnect or continue from saved state. | An unavailable host can delay work. Unsaved changes can be lost on a move. |
+| OC08 | [Local models][OC08] | Read | Hardware | Managed local setup can recommend a llama.cpp model for the machine and test a tool call. | A setup recommendation does not validate all devices or tasks. |
+| OC09 | [Model failover][OC09] | [Redirect](https://docs.openclaw.ai/model-failover), read destination | Continuity | OpenClaw can rotate credentials and try a configured model chain. | Eligibility varies with authentication, selection and failure type. |
+| OC10 | [OpenRouter][OC10] | [Redirect](https://docs.openclaw.ai/openrouter), read destination | Provider routing | Automatic selection and configurable price, latency and data-collection constraints are available. | Specific to the integration. No system-wide privacy guarantee. |
+| OC11 | [Connect MCP servers][OC11] | Read | MCP client | Agents consume MCP tools, prompts and resources. MCP tools follow built-in tool policy. | Successful configuration alone does not establish access or tool safety. |
+| OC12 | [ClawHub][OC12] | Read | Extension registry | Users can search skills and plugins. Plugin installation checks advertised API and Gateway compatibility. | Metadata cannot prove safe behavior or successful authorization. |
+| OC13 | [Node command policy][OC13] | Read | Permissions | Device commands depend on node declarations, per-node command approval, Gateway policy and OS permissions. | Command lists vary by client. A platform listing alone is insufficient. |
+| OC14 | [Memory architecture][OC14] | Read | Persistence | Default Memory Core indexes editable workspace files including curated notes. | Alternative memory plugins can differ. |
+| OC15 | [User model][OC15] | Read | Personalization | USER.md carries explicit preferences and working context. | Preferences cannot grant tool privileges. |
+| OC16 | [Standing intents][OC16] | Read | Persistent instructions | Event-related reminders are checked on eligible replies. | A standing intent alone does not schedule a timed job. |
+| OC17 | [Talk mode][OC17] | Read | Voice loop | Speech input, responses and playback interruption are configurable. | Recognition and voice services vary with device and route. |
+| OC18 | [Talk realtime sessions and delegation][OC18] | Read | Live steering | Supported routes delegate and accept spoken status, steering, follow-up or cancellation requests during work. | Modes differ. Ending a call can leave accepted work running. |
+| OC19 | [Lobster][OC19] | [Redirect](https://docs.openclaw.ai/automation/taskflow), read destination | Resumption | The optional workflow tool can pause for approval or input and resume past earlier steps. | The supplied TaskFlow link points here. It establishes neither a second engine nor universal effect verification. |
+| OC20 | [Where things live on disk][OC20] | Read | Residency | The Gateway host holds workspace and session data. | Model services and chat providers still receive submitted content. |
+| OC21 | [Offline and reconnect][OC21] | Read | Web client | Cached views, drafts, queued changes and reconnect handling provide continuity. | Some controls including approvals require a live Gateway. This is browser behavior. |
+| OC22 | [Token use and costs][OC22] | Read | Usage | Status and usage views expose available counts and cost information. | Estimates and missing prices limit comparisons with invoices. |
+| OC23 | [openclaw/openclaw][OC23] | Read | Official repository | MIT-licensed assistant with extensible tools, local and hosted models and companion clients. | A moving repository does not establish a deployed build or measured quality. |
+| OC24 | [Remote access][OC24] | Read | Availability | An always-on server can host the Gateway while the laptop sleeps. | It cannot make a sleeping laptop perform local actions. |
+| OC25 | [Multi-agent routing][OC25] | Read | Coordination | Bindings route messages to agents with distinct workspaces and configured delegation. | A workspace on its own is not a sandbox. |
+| OC26 | [Sub-agent concurrency, recovery, and stopping][OC26] | Read | Parallel work | Child runs have concurrency controls, restart behavior and scoped stops. | Recovery depends on shutdown type. External work may outlive a stop. |
+| OC27 | [Model providers][OC27] | Read | Model access | Users can configure multiple providers using compatible keys or sign-ins. | Provider terms, quotas and entitlements differ. |
+| OC28 | [ClawRouter][OC28] | Read | Brokered access | A scoped key can expose authorized models and budget usage without sharing upstream keys. | Requires a configured service and grant. |
+| OC29 | [Worker-local inference][OC29] | Read | Inference boundary | Paired and cloud-worker sessions keep model turns at the Gateway and reject worker inference profiles. | Distinct from invoking a node inference tool. |
+| OC30 | [Placement and machine selection][OC30] | Read | Resource policy | An operator can require a specific destination and reject other placements. | A worker profile alone says little about the model data path. |
+| OC31 | [Node-hosted MCP servers and skills][OC31] | Read | Published tools | Connected nodes can expose MCP, skills and local inference as tools. | Disconnect removes access and a failed call is not automatically repeated. |
+| OC32 | [MCP][OC32] | Read | MCP server | OpenClaw can let other MCP clients read and send conversation messages. | This interface does not imply unrestricted exposure of host tools. |
+| OC33 | [Browser (OpenClaw-managed)][OC33] | Read | Web interaction | A dedicated browser profile or supported attached browser enables browsing and actions. | Requires appropriate setup and session access. |
+| OC34 | [Exec approvals][OC34] | Read | Command authority | Host and agent settings support prompts and allowlists. | Effective scope depends on policy and execution mode. |
+| OC35 | [CLI setup reference][OC35] | Read | App matching | Interactive macOS setup can query ClawHub with app names and use names and bundle IDs with a configured model for recommendations. | Optional scan. Quick starts and other platforms skip it. Review destinations before enabling. |
+| OC36 | [Node device commands][OC36] | Read | App inventory | Android and the macOS node host can opt into app listing. | Distinguish the Mac node host from the companion application and the onboarding scan. |
+| OC37 | [Memory provenance and deletion][OC37] | Read | Forgetting | Tracked entries can be traced to sessions and removed by session with reindex suppression. | Mixed entries may be removed together. Original transcripts, manual edits and outside copies can remain. |
+| OC38 | [Restart recovery][OC38] | Read | Resumption | The Gateway checks current access before continuing eligible work. | Recovery can repeat prior effects. Inspect external state. |
+| OC39 | [Automations (cron)][OC39] | Read | Scheduling | Jobs have scheduled runs, inspection, controls and retained run history. | Requires a running Gateway. Retention is bounded. |
+| OC40 | [Automation delivery][OC40] | Read | Delivery ambiguity | A lost webhook response can stay unknown without a retry. Ambiguous or partial channel sends are guarded. | Delivery status differs from verifying the underlying business operation. |
+| OC41 | [Voice wake][OC41] | Read | Wake words | Shared editable wake words and local toggles are documented. | Requires supported recognition and microphone access. The Mac wake feature has its own OS minimum. |
+| OC42 | [Talk on macOS and the Gateway relay][OC42] | Read | Interruption | Speech can interrupt playback on supported routes. | Stopping audio does not prove cancellation of a dispatched action. |
+| OC43 | [Control UI][OC43] | Read | Operations | The Gateway serves a browser interface for sessions, approvals, automation and usage. | Operator views do not establish a uniform end-user outcome ledger. |
+
+#### OpenAI Dots and adjacent research
+
+| Source | Title | Access | Capability | Supported finding | Limitation |
+|---|---|---|---|---|---|
+| OA01 | [Introducing dots][OA01] | Read | Model selection | OpenAI describes using different models for parts of a task, a dedicated computer and proactive assistance. | The announcement does not detail routing weights, provider choice or every plan. |
+| OA02 | [Bringing dots to more people in ChatGPT][OA02] | Read | Reach | The Plus expansion describes ongoing work, preferences and contact across channels. | Eligibility, feature rollouts and limits can change. |
+| OA03 | [Dots for Business — AI Agents for Ongoing Work][OA03] | Read | Organization control | Business offerings include controls for apps and actions. | Workspace settings and eligibility matter. |
+| OA04 | [Getting started with your dot][OA04] | Read | Setup and reset | Web, desktop and mobile access, plugins, activity history and optional local computer access are described. Deleting the dot initiates removal of its saved memories. | Shared settings are distinct. Separate threads can remain and schedules need review. |
+| OA05 | [Dots privacy, security, and safety FAQs][OA05] | Read | Privacy and agency | Individual dot memories currently cannot be viewed, directly edited or individually deleted. Proactive research can read permitted context and take private notes. | Turning off sharing leaves acquired context. Follow-up actions have separate rules. Files elsewhere follow their own retention. |
+| OA06 | [Expanding Dots to ChatGPT Plus System Card][OA06] | Read | Safety evidence | OpenAI reports evaluations of safeguards around consequential actions for the expansion. | A release-specific evaluation cannot establish current behavior for every task, plan or model. |
+| OA07 | [Meet Skydive][OA07] | Read | Adjacent voice research | Skydive describes starting computer work during speech and steering it live. | Separate product. Excluded from the Dots capability ratings. |
+| OA08 | [Tasks and memory][OA08] | Read | Delegation | A dot can run parallel agents, schedule recurring work, respond to supported triggers and adapt notes with feedback. | Task environments and triggers require setup. Feedback differs from editing a saved record. |
+| OA09 | [Meet dots][OA09] | Read | Managed service | A cloud computer and browser can work with the user's computer off. Delegation and calls are supported. | Availability, included usage and downstream task allowances vary. |
+| OA10 | [Safety and security in dots][OA10] | Read | Enterprise data | Describes connected-app MCP audit events, a partial memory summary and separate retention boundaries. Local tasks can involve cloud processing. | Enterprise visibility is scoped. A summary does not provide item-level editing or zero retention. |
+| OA11 | [Connect computers and apps to your dot][OA11] | Read | Placement | A user can connect multiple computers, use one per thread and delegate from a phone. Selected iPhone app integrations are documented. | The computer needs the app open and connectivity. Phone access does not establish offline Android execution. |
+| OA12 | [Manage dots permissions and capabilities][OA12] | Read | Enterprise policy | Administrators can manage availability, permissions and access to usage information. | Enterprise policy and billing details cannot be generalized to individuals. |
+| OA13 | [Control your dot][OA13] | Read | Execution controls | Activity shows work over time. Owners can steer tasks, pause the main task and separately stop delegates or schedules. | A pause need not stop all work. Completed effects can remain. |
+| OA14 | [Message your dot][OA14] | Read | Conversation | Voice calls and messages allow clarification and progress checks while work continues. | Ending a call can leave delegated work running. Contact methods vary. |
+
+#### Android and macOS
+
+| Source | Title | Access | Capability | Supported finding | Limitation |
+|---|---|---|---|---|---|
+| OS01 | [Package visibility filtering on Android][OS01] | Read | App visibility | Android filters package queries by default for apps targeting API 30 or higher. | Discovery can be incomplete. Visibility grants no access to app data. |
+| OS02 | [urlForApplication(withBundleIdentifier:)][OS02] | [HTML](https://developer.apple.com/documentation/appkit/nsworkspace/urlforapplication%28withbundleidentifier%3A%29) required JavaScript, read Apple Markdown | Mac lookup | AppKit can return a matching application URL for a known bundle ID or no result. | A match does not establish authenticity, version compatibility, automation rights or an exhaustive inventory. |
+
+[OC01]: https://docs.openclaw.ai/
+[OC02]: https://docs.openclaw.ai/concepts/architecture
+[OC03]: https://docs.openclaw.ai/nodes
+[OC04]: https://docs.openclaw.ai/platforms/android
+[OC05]: https://docs.openclaw.ai/platforms/macos
+[OC06]: https://docs.openclaw.ai/gateway/cloud-workers
+[OC07]: https://docs.openclaw.ai/gateway/cloud-sessions
+[OC08]: https://docs.openclaw.ai/gateway/local-models
+[OC09]: https://docs.openclaw.ai/concepts/model-failover
+[OC10]: https://docs.openclaw.ai/providers/openrouter
+[OC11]: https://docs.openclaw.ai/tools/mcp
+[OC12]: https://docs.openclaw.ai/clawhub
+[OC13]: https://docs.openclaw.ai/nodes/command-policy
+[OC14]: https://docs.openclaw.ai/concepts/memory-architecture
+[OC15]: https://docs.openclaw.ai/concepts/user-model
+[OC16]: https://docs.openclaw.ai/concepts/standing-intents
+[OC17]: https://docs.openclaw.ai/nodes/talk
+[OC18]: https://docs.openclaw.ai/nodes/talk/realtime-sessions
+[OC19]: https://docs.openclaw.ai/tools/lobster
+[OC20]: https://docs.openclaw.ai/help/faq/where-things-live-on-disk
+[OC21]: https://docs.openclaw.ai/web/control-ui/offline-and-reconnect
+[OC22]: https://docs.openclaw.ai/reference/token-use
+[OC23]: https://github.com/openclaw/openclaw
+[OC24]: https://docs.openclaw.ai/gateway/remote
+[OC25]: https://docs.openclaw.ai/concepts/multi-agent
+[OC26]: https://docs.openclaw.ai/tools/subagents/operations
+[OC27]: https://docs.openclaw.ai/concepts/model-providers
+[OC28]: https://docs.openclaw.ai/providers/clawrouter
+[OC29]: https://docs.openclaw.ai/gateway/cloud-workers/native-inference
+[OC30]: https://docs.openclaw.ai/gateway/cloud-workers/placement-and-machine-selection
+[OC31]: https://docs.openclaw.ai/nodes/mcp-and-skills
+[OC32]: https://docs.openclaw.ai/cli/mcp
+[OC33]: https://docs.openclaw.ai/tools/browser
+[OC34]: https://docs.openclaw.ai/tools/exec-approvals
+[OC35]: https://docs.openclaw.ai/start/wizard-cli-reference
+[OC36]: https://docs.openclaw.ai/nodes/device-commands
+[OC37]: https://docs.openclaw.ai/concepts/memory-provenance
+[OC38]: https://docs.openclaw.ai/gateway/restart-recovery
+[OC39]: https://docs.openclaw.ai/cli/cron
+[OC40]: https://docs.openclaw.ai/automation/cron-jobs/delivery
+[OC41]: https://docs.openclaw.ai/nodes/voicewake
+[OC42]: https://docs.openclaw.ai/nodes/talk/macos-relay
+[OC43]: https://docs.openclaw.ai/web/control-ui
+[OA01]: https://openai.com/index/introducing-dots/
+[OA02]: https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/
+[OA03]: https://openai.com/business/dots/
+[OA04]: https://help.openai.com/en/articles/20001530-getting-started-with-your-dot
+[OA05]: https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs
+[OA06]: https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus
+[OA07]: https://openai.com/index/meet-skydive/
+[OA08]: https://learn.chatgpt.com/docs/dots/tasks-and-memory
+[OA09]: https://learn.chatgpt.com/docs/dots
+[OA10]: https://learn.chatgpt.com/docs/enterprise/dots-security
+[OA11]: https://learn.chatgpt.com/docs/dots/computers-and-apps
+[OA12]: https://learn.chatgpt.com/docs/enterprise/dots-admin-guide
+[OA13]: https://learn.chatgpt.com/docs/dots/controls
+[OA14]: https://learn.chatgpt.com/docs/dots/channels
+[OS01]: https://developer.android.com/training/package-visibility
+[OS02]: https://developer.apple.com/documentation/appkit/nsworkspace/urlforapplication%28withbundleidentifier%3A%29.md
+
+## Engineering reference and reuse register
+
+**28 December 2026 IST · Research for owner review.** Start with the [feature map](ROADMAP.md#feature-reference-map), [approved decision register](DECISIONS.md#step-19-decision-register) and [mandatory screening](#mandatory-screening). For the next coding proposal, use only the selected backend and testing tools. None of the six [engineering candidates](#reusable-component-candidates) is needed for a health check.
+
+The [approved comparison](#competitive-analysis) and its 59-source register retain their original snapshot. The [approval record](PROGRESS.md#2026-12-28--competitive-analysis-approval) governs its status. This extension records additional evidence separately. Access date above applies to all new links. Product guides describe behavior. A pinpoint source review can establish a code path or declared target. Neither establishes compatibility, safety, performance, price or rights for the intended deployment. Only documentation checks ran. No product, candidate package, model or upstream test was executed.
+
+**How to read the register.** A reference informs design. A candidate could be investigated behind an existing boundary after approval. Reimplement means write original behavior from a contract. Adapt would mean modifying licensed source and requires a separate review. Proprietary products supply public behavior only. Their internal stack and implementation rights are unestablished. The options below are recommendations for investigation. The [external component boundaries](ARCHITECTURE.md#external-component-boundaries) and [proposed review procedure](BEST_PRACTICES.md#reference-driven-development) apply throughout.
+
+### Selected foundations
+
+| Already selected | Official evidence and useful contract | What remains to check |
+|---|---|---|
+| TypeScript and Node.js, Hono, Vitest · D55–D56, D68 | [TypeScript handbook](https://www.typescriptlang.org/docs/handbook/intro.html), [Hono Node adapter](https://hono.dev/docs/getting-started/nodejs), [Hono request testing](https://hono.dev/docs/guides/testing), [Vitest](https://vitest.dev/guide/). A direct request can exercise a response in process. | Check supported Node LTS, compiler, adapter, test runner and transitive versions together. A request test does not prove a network listener started or type checking passed. |
+| PostgreSQL and pg-boss · D64, D71–D77 | [Transaction adapters](https://pgboss.io/api/adapters) and [PostgreSQL row security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html). Study transaction ownership and role exceptions. | Keep Drizzle, node-postgres and queue abstraction. Qualify the exact tuple including migration rights, rollback, tenant context on pooled connections and durable fallback. No database in the health check. |
+| Connector contracts · D04, D24, D60 | [Slack history](https://docs.slack.dev/reference/methods/conversations.history/), [Calendar event creation](https://developers.google.com/workspace/calendar/api/guides/create-events) and [insert](https://developers.google.com/workspace/calendar/api/v3/reference/events/insert). Study scopes, cursors, event IDs and evidence. | These are example providers. An ID can help correlation. Reconcile against the authorized destination and material fields. Preserve the [Step 14 limits](#step-14-journey-evidence). |
+
+### Product and implementation references
+
+#### OpenClaw and the two OpenAI products
+
+**[OpenClaw](https://github.com/openclaw/openclaw) · [Gateway and clients](https://docs.openclaw.ai/) · engineering reference.** Reimplement selected coordination patterns in the existing TypeScript modules and native clients. The [MIT license](https://github.com/openclaw/openclaw/blob/13a19ba14cb57b85f3413e4d33212cc08af03ead/LICENSE) applies to covered source. Check each plugin, vendored item, trademark and asset separately. No fork or whole runtime. Preserve the OC01–OC43 findings on MCP, ClawHub, models, editable memory, scheduling, voice and recovery. Three module checks sharpen the comparison.
+
+| Read-only source sample | What transfers to our design | Compatibility limit and proposed verification |
+|---|---|---|
+| [Device handlers](https://github.com/openclaw/openclaw/blob/13a19ba14cb57b85f3413e4d33212cc08af03ead/src/gateway/server-methods/devices.ts), [lifecycle tests](https://github.com/openclaw/openclaw/blob/13a19ba14cb57b85f3413e4d33212cc08af03ead/src/gateway/server-methods/devices.lifecycle.test.ts#L494) | Pairing, revocation and role checks are separate operations. Use the rejected role change as a negative test idea. | Keep D34 identity and D62 backend enforcement. Verify grant withdrawal, wrong workspace and delayed reconnect without exposing credentials. |
+| [Mac pairing prompts](https://github.com/openclaw/openclaw/blob/13a19ba14cb57b85f3413e4d33212cc08af03ead/apps/macos/Sources/OpenClaw/DevicePairingApprovalPrompter.swift#L233-L251) and [Swift manifest](https://github.com/openclaw/openclaw/blob/13a19ba14cb57b85f3413e4d33212cc08af03ead/apps/macos/Package.swift#L1-L10) | Coalesce pending prompts and handle resolution from another surface. | This package declares macOS 26.2 and Swift tools 6.3. Preserve provisional macOS 14 and test Intel and Apple Silicon independently. Rebuild the interaction in SwiftUI with AppKit as needed. |
+| [Android node approval](https://github.com/openclaw/openclaw/blob/13a19ba14cb57b85f3413e4d33212cc08af03ead/apps/android/app/src/main/java/ai/openclaw/app/GatewayNodeApproval.kt#L286-L295) and [build declaration](https://github.com/openclaw/openclaw/blob/13a19ba14cb57b85f3413e4d33212cc08af03ead/apps/android/app/build.gradle.kts#L380) | Parse declared capabilities and permission state separately. Show unavailable actions with reasons. | The sampled minimum is API 31. Matching our provisional floor proves neither dependency fit nor independent offline operation. Recheck real OS access at dispatch. |
+
+OpenClaw already offers [automatic paired-host choice](https://docs.openclaw.ai/gateway/cloud-sessions), [provider routing](https://docs.openclaw.ai/providers/openrouter) and [installed-app suggestions on macOS](https://docs.openclaw.ai/start/wizard-cli-reference). Investigate whether privacy-controlled matching across platforms and a compatible, grant-aware route improve successful setup. A phone outbox remains distinct from isolated execution.
+
+**[OpenAI Dots](https://openai.com/index/introducing-dots/) · managed product reference.** Study OA01–OA06 and OA08–OA14 for task timelines, delegated background work, proactive assistance, app access, approval rules and onboarding. Preserve the [memory distinction](https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs). The reviewed controls exclude direct item-level editing or deletion of a dot’s own memories. [Deleting the dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) starts that process. Shared ChatGPT Memory, files and conversations have separate lifecycles. Compare whether one authorized correction survives reconnect without disturbing unrelated context. Do not infer product-wide novelty.
+
+**[OpenAI Skydive](https://openai.com/index/meet-skydive/) · interaction reference only.** Study OA07 for live speech, visible computer work, feedback and interruption. Design original native cues for listening, preparing, approval and takeover. Measure the time to eligible preparation separately from correction safety. No inference about Dots internals, permitted APIs or guaranteed latency.
+
+#### Native and experimental computer use
+
+| Source and stack | Relevant path and limitation | Recommendation and evidence to seek |
+|---|---|---|
+| [UllrAI OpenSkydive](https://github.com/UllrAI/OpenSkydive) · [SwiftUI and AppKit project](https://github.com/UllrAI/OpenSkydive/blob/09900683d34fb2913fc0a3d9b04d9d939b16a1c1/Package.swift), [Apache-2.0](https://github.com/UllrAI/OpenSkydive/blob/09900683d34fb2913fc0a3d9b04d9d939b16a1c1/LICENSE), [NOTICE](https://github.com/UllrAI/OpenSkydive/blob/09900683d34fb2913fc0a3d9b04d9d939b16a1c1/NOTICE) | [Voice capture](https://github.com/UllrAI/OpenSkydive/blob/09900683d34fb2913fc0a3d9b04d9d939b16a1c1/Sources/OpenSkydive/Voice.swift#L44-L121) checks microphone, Speech permission and on-device recognition. [Session handling](https://github.com/UllrAI/OpenSkydive/blob/09900683d34fb2913fc0a3d9b04d9d939b16a1c1/Sources/OpenSkydive/Session.swift#L198-L238) checks revision and focus around partial work. The [privacy notes](https://github.com/UllrAI/OpenSkydive/blob/09900683d34fb2913fc0a3d9b04d9d939b16a1c1/docs/privacy.md) describe sending a window image and context to a hosted route despite local recognition. | Reimplement a revision and focus check. Never infer upload authority from microphone consent. The manifest targets macOS 14, while the [preview](https://github.com/UllrAI/OpenSkydive/releases) is arm64. Verify Intel support independently. Check [modified SayKuku provenance](https://github.com/UllrAI/OpenSkydive/blob/09900683d34fb2913fc0a3d9b04d9d939b16a1c1/docs/saykuku.md) before even narrow adaptation. |
+| [Steelman Labs open-skydive](https://github.com/Steelman-Labs/open-skydive) · [Python 3.13 and native bridges](https://github.com/Steelman-Labs/open-skydive/blob/b7ad4c92a12f1a859230b610f3547362ce14b2f0/pyproject.toml), PySide6, MLX, [Apache-2.0](https://github.com/Steelman-Labs/open-skydive/blob/b7ad4c92a12f1a859230b610f3547362ce14b2f0/LICENSE) | [Sentence detection](https://github.com/Steelman-Labs/open-skydive/blob/b7ad4c92a12f1a859230b610f3547362ce14b2f0/src/open_skydive/voice/endpoint.py#L181-L204) and [approval and stop paths](https://github.com/Steelman-Labs/open-skydive/blob/b7ad4c92a12f1a859230b610f3547362ce14b2f0/src/open_skydive/agent/task.py#L899-L933) illustrate overlap between speech and actions. The [documented setup](https://github.com/Steelman-Labs/open-skydive/blob/b7ad4c92a12f1a859230b610f3547362ce14b2f0/README.md) assumes Apple Silicon and a screenshot-capable endpoint. | Study stale approval and refusal behavior. Reimplement in the approved voice and task layers. A sentence boundary cannot authorize execution. Test language changes, late transcripts and denial. Exclude the parallel Python and Qt runtime. |
+| [Steelman Labs Dexter](https://github.com/Steelman-Labs/dexter) · [Python workspace](https://github.com/Steelman-Labs/dexter/blob/96221ab87b2410efac894c7eec5277a27601d86a/pyproject.toml), experimental visual-language-action model, [Apache-2.0 source](https://github.com/Steelman-Labs/dexter/blob/96221ab87b2410efac894c7eec5277a27601d86a/LICENSE) | [Client session](https://github.com/Steelman-Labs/dexter/blob/96221ab87b2410efac894c7eec5277a27601d86a/src/client/dexter_client/session.py#L171-L291) checks screen access and takeover. The [Dexter-1 0.8B card](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B) labels that model Apache-2.0 and describes gesture limitations. A separate checkpoint, runtime and dataset need their own review. | Defer. Study user takeover and stop semantics only. A predicted click cannot verify an external effect. Screen frames and traces may contain private data. Check the embedded revision independently of standalone Dexter. |
+
+#### Managed assistants and workflow references
+
+| Product and surface | Documented approach and qualification | What to learn, adapt conceptually or defer |
+|---|---|---|
+| [Claude Cowork](https://claude.com/) · proprietary managed assistant and local desktop tools | [Plans, delegation and progress](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork), [cloud sessions](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile), [schedules](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork) and [connector-first computer access](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork). Cloud work can continue with the laptop closed. Local resources require an available connected host. Plan, client and organization settings matter. | Reimplement clear checkpoints and visible executor state. Test a local scheduled step waiting while an authorized cloud sibling completes. Independently enforce workspace scope and screen access. |
+| [Manus](https://manus.im/) · proprietary cloud and desktop service | [Cloud environments](https://help.manus.im/en/articles/15392111-what-is-the-cloud-computer) distinguish temporary sandboxes from provisioned persistent machines. [Phone steering](https://help.manus.im/en/articles/17190150-what-is-new-in-manus-2-0), [message modes](https://open.manus.im/docs/v2/task.sendMessage), [local computer](https://manus.im/blog/manus-my-computer-desktop), [projects](https://manus.im/features/projects), [browser takeover](https://manus.im/blog/manus-browser-operator) and [event or scheduled work](https://manus.im/features/automations) overlap our direction. | Distinguish interruption, next-step correction and queued follow-up. Show when a new instruction takes effect. Check stale approvals and scope after context changes. Local control depends on the desktop. Dedicated compute has separate costs. |
+| [Gemini Live](https://gemini.google.com/) · proprietary Android experience | [Live controls](https://support.google.com/gemini/answer/15274899?hl=en), [language rollout](https://blog.google/products-and-platforms/products/gemini/gemini-live-extensions-language-expansion/) and [background tasks](https://support.google.com/gemini/answer/19051762?hl=en) document interruption, notifications, multiple assignments, connected apps, approvals, task history and memory edits. Ending Live can leave tasks running. Eligibility includes age, personal account, History and region limits. | Learn from visible progress and separate stop controls. Verify F95 and F96 independently across disconnection and language changes. Published behavior does not prove our revision semantics. Keep F98 settings independent. |
+| [Microsoft Copilot](https://copilot.microsoft.com/) · proprietary, future platform study | [Consumer connections](https://support.microsoft.com/en-us/Microsoft-Copilot/connecting-microsoft-copilot-to-other-services), [Windows MCP registry](https://learn.microsoft.com/en-us/windows/ai/mcp/overview) and [experimental agent features](https://support.microsoft.com/en-gb/windows/ai/ai-features/experimental-agentic-features) describe different products and availability. | Study account grants, OS discovery and permission previews. Do not attribute Windows preview tools to all Copilot users. Defer Windows work under W04. |
+| [Zapier MCP](https://docs.zapier.com/mcp/home) · optional hosted integration | [Streamable HTTP connections](https://docs.zapier.com/mcp/overview/how-connections-work) use supported OAuth or a connection token. Tools act on request. A published Zap or separate trigger subscription handles events. [Standard billing](https://docs.zapier.com/mcp/overview/usage) temporarily waives ordinary MCP task charges. Separately priced actions and published Zaps have their own metering. Plan limits, throttling and overages require checks. | Defer access. Study catalog search, grant previews and quota errors. [Base terms](https://zapier.com/legal/terms-of-service) limit ordinary access to the subscriber’s own internal business and restrict hosted provision to others, competitive use and sensitive data. [White Label](https://docs.zapier.com/white-label/getting-started) describes partner billing of one task per call and a separate trigger surface. Establish written applicability, customer authorization, limits and funding before proposing integration. Never require Zapier. |
+| [n8n](https://github.com/n8n-io/n8n) · TypeScript workflow engine, [documentation](https://docs.n8n.io/) | [Workflow execution](https://github.com/n8n-io/n8n/blob/13cc3b9eebb281dc32a856a3a04492cd9e17ca51/packages/core/src/execution-engine/workflow-execute.ts) handles node order and retry. Default [branch order](https://docs.n8n.io/flow-logic/execution-order/) for newer workflows can be sequential. [Queue mode](https://docs.n8n.io/hosting/scaling/queue-mode/) distributes work with Redis. Compare [errors](https://docs.n8n.io/flow-logic/error-handling/), [limits](https://docs.n8n.io/integrations/builtin/rate-limits/), [credential sharing](https://docs.n8n.io/credentials/credential-sharing/) and [history](https://docs.n8n.io/workflows/executions/single-workflow-executions/). | Reference only. Reimplement dependency ordering, scoped retries and useful history over D60–D66. Do not import its engine or Redis. The [Sustainable Use License and exclusions](https://github.com/n8n-io/n8n/blob/13cc3b9eebb281dc32a856a3a04492cd9e17ca51/LICENSE.md) separate enterprise and third-party parts. The [FAQ](https://docs.n8n.io/n8n-community-license/community-license/license-faq) and [use cases](https://support.n8n.io/article/can-i-use-your-license-for-my-use-case) distinguish triggering fixed operator-built flows from letting customers define automation, including via an agent. The latter needs separate commercial review and permission. |
+
+### Reusable component candidates
+
+**No adoption recommendation yet.** A possible fit earns a comparison against the simplest in-stack option. These six candidates remain outside the approved dependency list. The sampled revisions below are research coordinates. Release labels, default-branch commits, registry data and hosted deployments can differ.
+
+| Candidate and interface | Compatibility, license and dependency observations | Recommended investigation and rejection condition |
+|---|---|---|
+| [Official MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) · [client implementation](https://github.com/modelcontextprotocol/typescript-sdk/blob/09a097deb995baa66467bf044d21b62c1f9a0eef/packages/client/src/client/client.ts), [manifest](https://github.com/modelcontextprotocol/typescript-sdk/blob/09a097deb995baa66467bf044d21b62c1f9a0eef/packages/client/package.json) | The [published client](https://registry.npmjs.org/@modelcontextprotocol%2fclient/2.6.0) sampled at 2.6.0 declares Node ≥20 and Zod ^4.2.0. It depends on [core](https://registry.npmjs.org/@modelcontextprotocol%2fcore/2.6.0), JOSE, event streams and a process launcher. The client package declares Apache-2.0. Review the [mixed source transition](https://github.com/modelcontextprotocol/typescript-sdk/blob/09a097deb995baa66467bf044d21b62c1f9a0eef/LICENSE) below. | Evaluate reuse of the v2 client behind the MCP adapter before building protocol plumbing. Separate v1 APIs. Test protocol negotiation, scopes, schema, cancellation, reconnect and denied tool changes under E46 and E81. Exclude unnecessary transports and process launch. Reject a route that cannot contain permissions. |
+| [Official MCP Registry](https://registry.modelcontextprotocol.io/) · [Go service](https://github.com/modelcontextprotocol/registry/blob/8181be253c85710fed0e61fecb65cc0378acad25/go.mod), [metadata API](https://modelcontextprotocol.io/registry/registry-aggregators) | [Registry scope](https://modelcontextprotocol.io/registry/about) covers publishing identity and metadata. Security scanning is delegated. [Repository terms](https://github.com/modelcontextprotocol/registry/blob/8181be253c85710fed0e61fecb65cc0378acad25/LICENSE) do not clear any listed server, package or content. Review service, caching and redistribution terms separately. | Investigate a read-only catalog input behind D37. Map publisher, version and capability to independently reviewed records. Do not run the registry, install results, upload inventories or infer trust from a namespace. Reject unverifiable provenance. |
+| [GitHub MCP Server](https://github.com/github/github-mcp-server) · hosted MCP or [Go server](https://github.com/github/github-mcp-server/blob/abadc771cdadacb4de16dc59dd8faf748ee82ab6/go.mod), [MIT source](https://github.com/github/github-mcp-server/blob/abadc771cdadacb4de16dc59dd8faf748ee82ab6/LICENSE) | [Tool server](https://github.com/github/github-mcp-server/blob/abadc771cdadacb4de16dc59dd8faf748ee82ab6/pkg/github/server.go), [tests](https://github.com/github/github-mcp-server/blob/abadc771cdadacb4de16dc59dd8faf748ee82ab6/pkg/github/server_test.go) and [remote configuration](https://github.com/github/github-mcp-server/blob/abadc771cdadacb4de16dc59dd8faf748ee82ab6/docs/remote-server.md). OAuth support depends on host. Alternative tokens need tightly limited scopes. Explicit tools and toolsets can expand the effective list. Hosted terms are separate from source licensing. | Consider optional remote integration for an authorized repository use case. Compare with a direct API. Start with read-only fixtures. Verify effective permissions, account isolation, revocation and malicious issue content. Lockdown alone cannot enforce tenancy. Avoid adding a Go or container runtime. |
+| [Vercel AI SDK](https://github.com/vercel/ai) · TypeScript, [streaming path](https://github.com/vercel/ai/blob/7309a128ddb74a5a4506331ce6a1b88b55e369c4/packages/ai/src/generate-text/stream-text.ts#L422), [API guide](https://ai-sdk.dev/docs/ai-sdk-core/generating-text) | [Apache-2.0](https://github.com/vercel/ai/blob/7309a128ddb74a5a4506331ce6a1b88b55e369c4/LICENSE). [Manifest](https://github.com/vercel/ai/blob/7309a128ddb74a5a4506331ce6a1b88b55e369c4/packages/ai/package.json) and [published ai](https://registry.npmjs.org/ai/7.1.21) at 7.1.21 declare Node ≥22, peer Zod ^3.25.76 or ^4.1.8. The graph includes gateway, [provider](https://registry.npmjs.org/@ai-sdk%2fprovider/4.0.43) and [utilities](https://registry.npmjs.org/@ai-sdk%2fprovider-utils/5.0.99) packages. | Compare a narrow provider or stream adapter with official provider SDKs under D92 and E81. No hosted gateway selection. Measure cancellation, schema fidelity, redaction, retry and cost. Reject hidden rerouting, independent authorization or duplicated orchestration. |
+| [whisper.cpp](https://github.com/ggml-org/whisper.cpp) · [native speech API](https://github.com/ggml-org/whisper.cpp/blob/c331e9ca30b539cb5104150cabd654b6d6cd011c/include/whisper.h#L578-L607), [Android example](https://github.com/ggml-org/whisper.cpp/blob/c331e9ca30b539cb5104150cabd654b6d6cd011c/examples/whisper.android/README.md) | C/C++ library with [MIT source](https://github.com/ggml-org/whisper.cpp/blob/c331e9ca30b539cb5104150cabd654b6d6cd011c/LICENSE). A native bridge, device binaries, acceleration backends and model files need separate consent, licenses and packaging review. The speech API includes an abort callback. | Defer adoption. Compare against permitted native recognition on actual Intel, Apple Silicon and Android devices. Test partials, correction, language coverage, memory, battery, interruption and offline data paths. A sample app cannot establish full duplex. |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) · [native inference interface](https://github.com/ggml-org/llama.cpp/blob/7635c1fd4ea1183536bbefe7bf1f2d5aafafdad9/include/llama.h#L419-L422), [Android guide](https://github.com/ggml-org/llama.cpp/blob/7635c1fd4ea1183536bbefe7bf1f2d5aafafdad9/docs/android.md) | C/C++ with [MIT source](https://github.com/ggml-org/llama.cpp/blob/7635c1fd4ea1183536bbefe7bf1f2d5aafafdad9/LICENSE). Model format, quantization, artifact integrity, context size, acceleration and device memory are separate constraints. Each weight and derivative needs explicit rights. | Defer advanced local inference under W07. Compare supported lightweight local operations first. Test resource pressure, cancellation on each backend and offline policy under E10, E12 and E64. Reject unapproved network listeners and prohibited remote fallback. |
+
+#### Revision and security notes
+
+The following public repository snapshots were read without cloning. Each source link above points to the full commit. The linked releases are observations on the review date, with no version selected. A recent release is a maintenance signal only.
+
+| Sample | Revision | Release or distribution signal |
+|---|---|---|
+| OpenClaw | [13a19ba](https://github.com/openclaw/openclaw/blob/13a19ba14cb57b85f3413e4d33212cc08af03ead/LICENSE) | [v2026.12.22](https://github.com/openclaw/openclaw/releases/tag/v2026.12.22) |
+| UllrAI OpenSkydive | [0990068](https://github.com/UllrAI/OpenSkydive/blob/09900683d34fb2913fc0a3d9b04d9d939b16a1c1/NOTICE) | [Preview](https://github.com/UllrAI/OpenSkydive/releases), no stable release established |
+| Steelman open-skydive | [b7ad4c9](https://github.com/Steelman-Labs/open-skydive/blob/b7ad4c92a12f1a859230b610f3547362ce14b2f0/pyproject.toml) | [Release listing](https://github.com/Steelman-Labs/open-skydive/releases) did not establish a stable build |
+| Dexter | [96221ab](https://github.com/Steelman-Labs/dexter/blob/96221ab87b2410efac894c7eec5277a27601d86a/pyproject.toml) | [v0.1.6](https://github.com/Steelman-Labs/dexter/releases/tag/v0.1.6) |
+| n8n | [13cc3b9](https://github.com/n8n-io/n8n/blob/13cc3b9eebb281dc32a856a3a04492cd9e17ca51/LICENSE.md) | [n8n 3.7.6](https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.6) |
+| MCP TypeScript client | [09a097d](https://github.com/modelcontextprotocol/typescript-sdk/blob/09a097deb995baa66467bf044d21b62c1f9a0eef/packages/client/package.json) | [v2.6.0](https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.6.0) |
+| MCP Registry | [8181be2](https://github.com/modelcontextprotocol/registry/blob/8181be253c85710fed0e61fecb65cc0378acad25/LICENSE) | [v1.8.45](https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.45) |
+| GitHub MCP Server | [abadc77](https://github.com/github/github-mcp-server/blob/abadc771cdadacb4de16dc59dd8faf748ee82ab6/LICENSE) | [v2.4.2](https://github.com/github/github-mcp-server/releases/tag/v2.4.2) |
+| Vercel AI SDK | [7309a12](https://github.com/vercel/ai/blob/7309a128ddb74a5a4506331ce6a1b88b55e369c4/packages/ai/package.json) | Check the ai package individually. The repository release feed also covers unrelated packages. |
+| whisper.cpp | [c331e9c](https://github.com/ggml-org/whisper.cpp/blob/c331e9ca30b539cb5104150cabd654b6d6cd011c/LICENSE) | [v1.9.6](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6) |
+| llama.cpp | [7635c1f](https://github.com/ggml-org/llama.cpp/blob/7635c1fd4ea1183536bbefe7bf1f2d5aafafdad9/LICENSE) | [v1.2.0](https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0) |
+
+**Dependency implications.** The sampled TypeScript packages overlap on Node ≥22 and some Zod 4 versions. This is a declaration-level intersection only. Use the [existing model-access review](#model-access) for provider credentials, consent and service terms. Check all selected tools, exact peer resolution, Node support policy, advisories, licenses and build scripts together before proposing a lockfile. The two MCP repository licenses describe an MIT-to-Apache transition. Check retained MIT contributions, Apache-2.0 terms for new or relicensed code and CC BY 4.0 for non-specification documentation. Never infer a file’s provenance from an npm label alone.
+
+**Defensive screening.** The [MCP OAuth advisory](https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-6qxp-vccf-f47h) lists a v2 client fix at 2.2.0. The sampled 2.6.0 falls outside that advisory’s affected range. The [GitHub MCP isolation advisory](https://github.com/github/github-mcp-server/security/advisories/GHSA-pjp5-fpmr-3349) reinforces account separation tests. [AI SDK harness](https://github.com/vercel/ai/security/advisories/GHSA-4mqq-99j3-3hmv) and [llama.cpp RPC](https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-j8rj-fmpv-wcxw) findings require exact package and enabled-feature matching. Neither automatically applies to an isolated library call. The [whisper.cpp listing](https://github.com/ggml-org/whisper.cpp/security/advisories) showed no published items during review. An empty listing is inconclusive.
+
+**Limits.** Some public GitHub advisory API requests were rate-limited. The selected advisory pages and [public database](https://github.com/advisories) provided a partial alternative. An older GitHub help link and the whisper Android directory view were unavailable through the browser research tool. The pinned example README was readable. The older n8n license URL did not resolve to guidance, so use the linked license and current FAQ. Some consumer landing pages require sign-in. Only public guides informed behavior. No full dependency tree, artifact signature, support window, complete vulnerability status, service entitlement or legal clearance was established.

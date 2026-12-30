@@ -30,6 +30,14 @@ The roadmap governs release scope. Progress records actual results. Historical i
 
 Keep the one-month demonstration internal. Preserve all 27 Must items subject to day-30 feasibility and all 18 release scenarios. Verify [public launch gates](docs/ROADMAP.md#later-versions-and-public-launch-v10) on every channel. Never narrow the complete universal experience to developers, five integrations, a capped audience or a limited MVP.
 
+### Reference-driven development
+
+Follow the [permanent development convention](docs/BEST_PRACTICES.md#reference-driven-development). The approved technology stack is locked. Competitor choices never authorize substitutions. Study incompatible languages, frameworks, runtimes and architectures for their engineering concepts. Design an original solution in our stack and reject or defer components that require changing it. Preserve our architecture, product identity, interface and release scope.
+
+Before major implementation, check requirements and research relevant competitors’ strengths, documented limitations and possible improvements. Never blindly replicate features. Prefer measurable gains in usability, reliability, privacy, performance, cost or flexibility. Compare reuse, adaptation, integration, original implementation and deferral. Reuse only appropriately licensed, compatible, secure and independently testable code with documented provenance. Obtain separate approval for component adoption, new dependencies and scope changes.
+
+Present a plan and wait for approval. Implement one approved feature at a time. Explain important code, engineering concepts and trade-offs. Verify success, failure and relevant security boundaries before claiming completion. Update affected documentation and report remaining limits. Obtain separate approval before committing and before pushing.
+
 ## Technology and dependency changes
 
 Use existing infrastructure first. Apply [mandatory screening](docs/TECH_STACK.md#mandatory-screening). Distinguish selections, candidates, proposals, deferred tools and unverified compatibility. Matrix ratings remain provisional.
@@ -106,6 +114,10 @@ State the goal, project path, authoritative files and relevant requirement IDs. 
 > In the specified project directory, use the [document map](README.md#document-ownership-and-maintenance) and current handoff. Review a lost Android submission reply and a missed update on another authorized device. Compare F29 and F77 in docs/REQUIREMENTS.md with docs/ARCHITECTURE.md and docs/DECISIONS.md. Check the planned coverage in docs/TECH_STACK.md and docs/ROADMAP.md. Return a cited account of expected behavior, failure paths, assumptions and open questions. Check for duplicate dispatch, stale state and unauthorized disclosure. Report gaps for owner review in chat only. Do not edit files, implement, install, run experiments or contact providers.
 
 ## Current handoff
+
+The [strategy and permanent conventions](docs/PROGRESS.md#2026-12-30--reference-driven-development-strategy-approval) are approved. Follow the [current assignment](AI_CONTEXT.md#current-task-and-authorization). Await owner instructions for the narrowly scoped backend milestone plan. No implementation is authorized.
+
+### Historical Stage D handoff
 
 The project owner [formally approved Step 20](docs/PROGRESS.md#2026-12-27--step-20-formal-owner-approval). [Step 21](docs/ROADMAP.md#step-21--create-the-first-git-commit) is in progress. The [teammate assessment and coordinator evaluation](docs/PROGRESS.md#2026-12-27--evaluate-the-teammate-assessment-and-prepare-owner-review) are complete. Follow the [current task](AI_CONTEXT.md#current-task-and-authorization). Earlier assignments are historical.
 
